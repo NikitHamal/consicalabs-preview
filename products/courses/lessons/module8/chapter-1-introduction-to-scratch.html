@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#006a60">
+
+  <title>Chapter 1: Introduction to Scratch | Consica Academy</title>
+  <meta name="description" content="Chapter 1: Introduction to Scratch.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{brand:{DEFAULT:'#0959C8',50:'#E8F1FC',100:'#C5DBF7',200:'#8EB8EF',300:'#5694E4',400:'#2475D9',500:'#0959C8',600:'#0747A3',700:'#05367A',800:'#032652',900:'#021629'}},surface:{dark:'#0A0E17',darker:'#060910',card:'rgba(255,255,255,0.04)',glass:'rgba(255,255,255,0.06)'}},fontFamily:{display:['Poppins','system-ui','sans-serif'],body:['Inter','system-ui','sans-serif']},boxShadow:{glow:'0 0 60px rgba(9, 89, 200, 0.25)','glow-lg':'0 0 100px rgba(9, 89, 200, 0.35)',glass:'0 8px 32px rgba(0, 0, 0, 0.24)'}}}}</script>
+  <script>(function(){var s=localStorage.getItem('consica-theme');var t=s||'dark';if(!s&&window.matchMedia('(prefers-color-scheme:light)').matches)t='light';document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add(t);})();</script>
+  <link rel="stylesheet" href="../../../../shared/styles/base.css">
+  <link rel="stylesheet" href="../../../../shared/styles/animations.css">
+  <link rel="stylesheet" href="../../../../shared/styles/theme-overrides.css">
+  <link rel="icon" type="image/svg+xml" href="../../../../assets/icons/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/icons/favicon-32.png"><link rel="apple-touch-icon" href="../../../../assets/icons/apple-touch-icon.png">
+  <style>
+    .static-main{padding-top:var(--nav-height)}
+    .static-main section{scroll-margin-top:calc(var(--nav-height) + 1rem)}
+    .static-main{padding-top:3.5rem}
+    .static-main section{scroll-margin-top:4rem}
+    .static-main .glass-panel{border-radius:1rem}
+    .scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+    .mobile-bottom-nav{box-shadow:0 -8px 32px rgba(0,0,0,.35)}
+    #mobile-drawer aside{backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+    .safe-top{padding-top:env(safe-area-inset-top,0)}
+    .lesson-heading{scroll-margin-top:calc(var(--nav-height) + 1.5rem)}
+    .vocab-table th{background:rgba(9,89,200,.12);font-weight:600;text-align:left;padding:.75rem 1rem}
+    .vocab-table td{padding:.75rem 1rem;border-top:1px solid rgba(255,255,255,.05)}
+    .vocab-table tr:hover td{background:rgba(9,89,200,.04)}
+    .kb-check{border-left:3px solid rgba(9,89,200,.25);padding-left:1rem}
+    .kb-check p{margin-bottom:.25rem}
+    .kb-answer{display:none}
+    .revealed{display:block}
+    #introduction .vocab, #how-it-works .vocab{color:#3b82f6!important;font-weight:500}
+  
+@media(max-width:640px){
+  .vocab-table,.vocab-table thead,.vocab-table tbody,.vocab-table tr,.vocab-table td{display:block}
+  .vocab-table thead{display:none}
+  .vocab-table tr{padding:.75rem;margin-bottom:.5rem;background:rgba(9,89,246,.02);border:1px solid rgba(9,89,246,.1);border-radius:.75rem}
+  .vocab-table td{padding:.25rem 0;border:none}
+  .vocab-table td:first-child{font-weight:600;font-size:.875rem;padding-bottom:.125rem}
+  .vocab-table td:last-child{font-size:.8125rem;padding-top:0}
+  .vocab-table td:first-child::before{content:'Term: ';font-weight:400;font-size:.75rem;color:rgba(255,255,255,.4)}
+  .vocab-table td:last-child::before{content:'Definition: ';font-weight:400;font-size:.75rem;color:rgba(255,255,255,.4);display:block;margin-top:.25rem}
+}
+
+.glass-panel{overflow-wrap:break-word;word-break:break-word}</style>
+</head>
+<body class="font-body bg-surface-darker text-theme antialiased overflow-x-hidden scrollbar-none pb-16 lg:pb-0">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="app-loader" class="fixed inset-0 z-50 flex items-center justify-center bg-surface-darker"><div class="flex flex-col items-center gap-4"><div class="loader-ring" role="status" aria-label="Loading"></div><p class="text-sm text-theme-muted font-display tracking-wide">Consica Labs</p></div></div>
+  <div id="aurora-layer" class="aurora-layer pointer-events-none fixed inset-0 z-0" aria-hidden="true"><div class="aurora-blob aurora-blob-1"></div><div class="aurora-blob aurora-blob-2"></div><div class="aurora-blob aurora-blob-3"></div><div class="aurora-mesh"></div></div>
+  <div id="app-root" class="relative z-10 min-h-screen">
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav safe-top">
+      <nav class="max-w-[1600px] mx-auto px-5 lg:px-8 h-14 lg:h-[var(--nav-height)] flex items-center justify-between" aria-label="Main navigation">
+        <a href="../../../../index.html" class="flex items-center gap-2.5">
+          <span id="main-logo-trigger" class="flex items-center">
+            <img src="../../../../assets/brand/tile-light.svg" alt="Consica Labs" class="h-6 lg:h-7 html-logo-light max-w-full">
+            <img src="../../../../assets/brand/tile-dark.svg" alt="Consica Labs" class="h-6 lg:h-7 html-logo-dark max-w-full">
+          </span>
+          <span class="font-display font-bold text-base lg:text-lg tracking-tight uppercase">Consica Labs</span>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="../../../../index.html#hero" class="nav-link text-sm">Home</a>
+          <a href="../../../../index.html#products" class="nav-link text-sm">Products</a>
+          <a href="../../../../index.html#services" class="nav-link text-sm">Services</a>
+          <a href="../../../../index.html#vision" class="nav-link text-sm">Philosophy</a>
+          <a href="../../../../index.html#team" class="nav-link text-sm">Team</a>
+          <a href="../../../../index.html#lab" class="nav-link text-sm">Lab</a>
+          <a href="../../../../index.html#testimonials" class="nav-link text-sm">Testimonials</a>
+          <a href="../../../../index.html#careers" class="nav-link text-sm">Careers</a>
+          <a href="../../../../index.html#contact" class="nav-link text-sm">Contact</a>
+        </div>
+        <div class="nav-actions flex items-center gap-3">
+          <button type="button" class="theme-toggle-btn p-2 rounded-lg glass-panel text-theme-muted hover:text-theme transition-colors" aria-label="Toggle theme">
+            <svg class="w-5 h-5 theme-show-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+            <svg class="w-5 h-5 theme-show-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+          <a href="../../../../index.html#contact" class="btn-primary magnetic-btn text-sm py-3 px-5 hidden sm:inline-flex">Contact</a>
+          <button type="button" id="mobile-menu-btn" class="p-2 rounded-lg glass-panel lg:hidden" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <div id="logo-branding-overlay" class="logo-overlay"><img class="max-w-full" src="../../../../assets/images/consica.png" alt="Consica Labs"></div>
+    <div id="mobile-drawer" class="fixed inset-0 z-50 translate-x-full transition-transform duration-300" aria-hidden="true" inert>
+      <div class="absolute inset-0 bg-black/60" id="drawer-backdrop"></div>
+      <aside class="absolute right-0 top-0 bottom-0 w-[min(100%,320px)] glass-panel border-l border-theme p-6 flex flex-col">
+        <div class="flex justify-between items-center mb-8"><span class="font-display font-semibold">Menu</span><button type="button" id="mobile-menu-close" class="p-2" aria-label="Close menu">&times;</button></div>
+        <div class="flex flex-col gap-4">
+          <a href="../../../../index.html#hero" class="mobile-nav-link text-lg text-theme-soft py-2">Home</a>
+          <a href="../../../../index.html#products" class="mobile-nav-link text-lg text-theme-soft py-2">Products</a>
+          <a href="../../../../index.html#services" class="mobile-nav-link text-lg text-theme-soft py-2">Services</a>
+          <a href="../../../../index.html#vision" class="mobile-nav-link text-lg text-theme-soft py-2">Philosophy</a>
+          <a href="../../../../index.html#team" class="mobile-nav-link text-lg text-theme-soft py-2">Team</a>
+          <a href="../../../../index.html#lab" class="mobile-nav-link text-lg text-theme-soft py-2">Lab</a>
+          <a href="../../../../index.html#testimonials" class="mobile-nav-link text-lg text-theme-soft py-2">Testimonials</a>
+          <a href="../../../../index.html#careers" class="mobile-nav-link text-lg text-theme-soft py-2">Careers</a>
+          <a href="../../../../index.html#contact" class="mobile-nav-link text-lg text-theme-soft py-2">Contact</a>
+        </div>
+        <div class="drawer-contact-row mt-auto pt-6 flex flex-col gap-3"><a href="../../../../index.html#contact" class="btn-primary magnetic-btn text-center w-full">Contact</a></div>
+      </aside>
+    </div>
+    <nav class="mobile-bottom-nav fixed bottom-0 left-0 right-0 z-40 glass-nav pb-safe lg:hidden" aria-label="Quick navigation">
+      <div class="flex justify-around items-center h-16 px-2">
+        <a href="../../../../index.html#hero" class="bottom-nav-item flex flex-col items-center gap-0.5 text-theme-faint hover:text-brand-300 transition-colors min-w-[64px] py-1"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H5v-9.5z"/></svg><span class="text-[10px] font-medium">Home</span></a>
+        <a href="../../../../index.html#products" class="bottom-nav-item flex flex-col items-center gap-0.5 text-theme-faint hover:text-brand-300 transition-colors min-w-[64px] py-1"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg><span class="text-[10px] font-medium">Products</span></a>
+        <a href="../../../../index.html#services" class="bottom-nav-item flex flex-col items-center gap-0.5 text-theme-faint hover:text-brand-300 transition-colors min-w-[64px] py-1"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg><span class="text-[10px] font-medium">Services</span></a>
+        <a href="../../../../index.html#contact" class="bottom-nav-item flex flex-col items-center gap-0.5 text-theme-faint hover:text-brand-300 transition-colors min-w-[64px] py-1"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16v12H4V6l8 7 8-7"/></svg><span class="text-[10px] font-medium">Contact</span></a>
+      </div>
+    </nav>
+
+
+    <main id="main-content" class="static-main">
+      <article class="px-5 pt-12 pb-6 lg:px-8 lg:pt-24 lg:pb-16 max-w-[1600px] mx-auto">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 uppercase tracking-wide">Chapter 1</span>
+          <span class="h-px flex-1 bg-gradient-to-r from-brand-500/30 to-transparent"></span>
+        </div>
+        <h1 class="section-title text-3xl tracking-tight leading-tight lg:text-5xl">Introduction to Scratch</h1>
+        <p class="mt-2.5 text-[14px] lg:mt-4 lg:text-xl text-brand-200">Discovering visual coding through draggable blocks</p>
+
+        
+
+
+
+
+
+<section class="mt-8 lg:mt-12 reveal" id="definition">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Definition</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> is a visual programming language created by the MIT Media Lab that allows users to create interactive stories, games, and animations by snapping together color-coded <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> instead of typing code. It is designed for beginners aged 8 to 16 but is used by people of all ages worldwide. Key concepts include <span class="vocab cursor-pointer" onclick="scrollToVocabulary('costume')">Costume</span>.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">At its core, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> teaches computational thinking — the ability to break down problems, recognize patterns, think algorithmically, and design solutions. Each <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> represents a programming command: moving a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite')">Sprite</span>, playing a sound, changing a variable, or responding to user input. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> only fit together in logically valid ways, which prevents syntax errors and lets beginners focus on logic and creativity.</p>
+          </div>
+        </section>
+
+<section class="mt-6 lg:mt-10 reveal" id="real-life-example">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Real-Life Example</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">Think about how you give directions to a friend. You say things like 'walk forward,' 'turn left,' 'stop.' You give instructions in order, one after another. This is exactly how <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> programming works — you give a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite')">Sprite</span> a sequence of instructions to follow. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> is used in over 200 countries and in more than 70 languages. Schools worldwide use it to introduce programming concepts, and the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> online community has over 100 million shared projects.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">A real-world example: A student in Brazil used <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> to create an interactive science project about rainforest deforestation. The project shows trees disappearing when certain conditions are met and displays facts about the ecosystem. The student learned programming concepts while also learning about environmental science — showing how <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> connects coding to real-world topics.</p>
+          </div>
+        </section>
+
+<section class="mt-6 lg:mt-10 reveal" id="interactive-diagram">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
+            <a href="diagrams/diagram-01-introduction-scratch/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>Introduction to Scratch</strong>. It shows the Scratch interface with its main areas: blocks palette, coding area, stage, and sprite list.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>click each area to learn its name; drag a block to the coding area; watch the sprite respond on stage</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>Scratch is a visual programming language where you snap blocks together to create animations, games, and interactive stories</span>
+            </li>
+            </ul>
+            </div>
+          </div>
+        </section>
+<section class="mt-8 lg:mt-12 reveal" id="introduction">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">Have you ever wanted to create your own video games, animations, or interactive stories? With <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span>, you can do all of that and more — no typing required. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> is a visual programming language created by MIT that lets you snap together colorful <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> like puzzle pieces to build programs. It is used by millions of young people around the world to bring their creative ideas to life.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> is designed to teach the fundamental concepts of programming — sequences, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('loop')">Loop</span>, conditions, variables, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('event')">Event</span>, and more — without the frustration of syntax errors. Instead of typing code, you drag and drop <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> that fit together only in ways that make sense. This means you can focus on what matters: thinking logically and solving problems creatively.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will learn what <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> is, how it was developed, and why it is the perfect starting point for your programming journey. By the end, you will understand the big ideas behind <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> and be ready to start creating your own projects.</p>
+          </div>
+        </section>
+
+<section class="mt-6 lg:mt-10 reveal" id="how-it-works">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> works on a simple idea: programming is about giving instructions to a computer, and those instructions should be easy to understand and fun to create. Instead of writing lines of text like traditional programming languages, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> provides over 100 different <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> types, each with a specific function. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> snap together vertically to form stacks, which are called <span class="vocab cursor-pointer" onclick="scrollToVocabulary('script')">Script</span>. Each <span class="vocab cursor-pointer" onclick="scrollToVocabulary('script')">Script</span> tells a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite')">Sprite</span> (character) what to do.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> programming environment runs in a web browser or as a downloadable application. It has three main areas: the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> (where your project runs), the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite')">Sprite</span> list (which characters are in your project), and the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> palette (where you find and drag <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span>). The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> palette is organized by category — Motion, Looks, Sound, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('event')">Event</span>, Control, Sensing, Operators, and Variables — making it easy to find the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> you need.</p>
+
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+              <p class="text-sm font-semibold text-brand-200 mb-3">Household Object Analogy</p>
+              <p class="text-sm text-theme-muted">Think of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> like building with LEGO bricks. Each LEGO brick has a specific shape and purpose — a 2x4 brick connects differently than a wheel or a window. Similarly, each <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> has a specific shape and function. Just as LEGO bricks snap together in ways that make physical sense, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> snap together in ways that make logical sense. And just as you can build anything with LEGO, you can create anything with <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span>.</p>
+            </div>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Deeper Dive</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> was developed by the Lifelong Kindergarten group at the MIT Media Lab, led by Professor Mitchel Resnick. The first version was released in 2007, and it has since grown into the world's largest coding community for young people. As of 2025, over 100 million projects have been shared on the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> website, covering games, animations, simulations, digital art, music, and more.</p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> is more than just a programming language — it is a community. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> website allows users to share their projects, view the code behind other people's projects (a feature called 'See Inside'), leave comments, and remix (modify and build upon) existing projects. Remixing is a core part of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> culture and mirrors how real software developers build upon open-source code.</p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> has been translated into over 70 languages and is used in more than 200 countries. It is available completely free of charge, and the offline editor works on Windows, macOS, and ChromeOS. Many schools use <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> as part of their computing curriculum, and there are Scratch-themed camps, clubs, and competitions worldwide.</p>
+
+            <div class="mt-5 p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+              <p class="text-sm font-semibold text-brand-200 mb-2">Key Insight</p>
+              <p class="text-sm text-theme-muted">The name '<span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span>' comes from the scratching technique used by hip-hop DJs, who <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> vinyl records to create new sounds by mixing existing music. Similarly, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> lets you mix images, sounds, and animations in new ways to create digital projects. The name reflects the idea of creative remixing and reuse.</p>
+            </div>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Advanced</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> 3.0, released in 2019, introduced several major improvements over previous versions. It runs on HTML5 instead of Flash, making it compatible with tablets and Chromebooks. It added new extension capabilities, allowing <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> to interface with physical hardware like the micro:bit, LEGO Mindstorms, and Makey Makey. The extension system uses a simple JSON-based protocol that anyone can implement.</p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Under the hood, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> uses a block-based visual syntax that translates directly into a tree-based intermediate representation. When you snap <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> together, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> builds an abstract syntax tree (AST) in memory. When you click the green flag to run, the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> VM (virtual machine) traverses this AST and executes each node in order. This approach is similar to how many professional programming languages work internally.</p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> has inspired numerous derivatives and spin-offs. Snap! (formerly BYOB) extends <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> with first-class lists, procedures, and even recursion. mBlock is a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> derivative designed specifically for robotics, with <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> that control Arduino-based robots. App Inventor, also from MIT, uses a similar block-based approach but targets Android app development rather than animations and games.</p>
+          </div>
+        </section>
+
+<section class="mt-6 lg:mt-10 reveal" id="vocabulary">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Vocabulary Table</h2>
+            <div class="mt-4 overflow-x-auto">
+              <table class="vocab-table w-full text-sm">
+                <thead>
+                  <tr>
+                    <th class="text-theme">Term</th>
+                    <th class="text-theme">Definition</th>
+                  </tr>
+                </thead>
+                <tbody class="text-theme-muted">
+                  <tr id="vocab-scratch"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span></td><td>A block-based coding language designed for learning programming logic through visual blocks.</td></tr>
+                  <tr id="vocab-sprite"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite')">Sprite</span></td><td>A character or object in a Scratch project that can be programmed with scripts.</td></tr>
+                  <tr id="vocab-block"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span></td><td>A visual coding instruction that represents a command or code structure, snapped together to form scripts.</td></tr>
+                  <tr id="vocab-script"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('script')">Script</span></td><td>A stack of snapped-together blocks that defines a sprite's behavior and actions.</td></tr>
+                  <tr id="vocab-stage"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span></td><td>The background area where sprites perform their actions, using a 480x360 coordinate grid.</td></tr>
+                  <tr id="vocab-event"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('event')">Event</span></td><td>A trigger (click, key press, message) that starts a script's execution.</td></tr>
+                  <tr id="vocab-loop"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('loop')">Loop</span></td><td>A control structure that repeats a set of blocks a fixed number of times or forever.</td></tr>
+                  <tr id="vocab-costume"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('costume')">Costume</span></td><td>One of multiple visual appearances a sprite can switch between, enabling animation.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+<section class="mt-6 lg:mt-10 reveal" id="fun-facts">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Fun Facts</h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <p class="text-sm text-theme-muted">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> mascot is an orange cat named <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> Cat. It is the default <span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite')">Sprite</span> when you create a new project and has appeared in every version of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> since 2007.</p>
+            </div>
+            <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <p class="text-sm text-theme-muted">Over 100 million projects have been shared on the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> website. If you watched each one for just one minute, it would take over 190 years to see them all.</p>
+            </div>
+            <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <p class="text-sm text-theme-muted"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> is available in over 70 languages, including Klingon and Pirate English, thanks to volunteer translators from around the world.</p>
+            </div>
+            <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <p class="text-sm text-theme-muted">The largest <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> project ever shared contains over 100,000 <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> and took its creator more than a year to build.</p>
+            </div>
+            <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <p class="text-sm text-theme-muted"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> Day is a global network of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('event')">Event</span> where Scratchers gather to share projects, learn from each other, and celebrate creativity. Hundreds of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> Day <span class="vocab cursor-pointer" onclick="scrollToVocabulary('event')">Event</span> take place worldwide each year.</p>
+            </div>
+            </div>
+          </div>
+        </section>
+
+<section class="mt-8 lg:mt-12 reveal" id="misconceptions">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Common Misconceptions</h2>
+            <div class="mt-4 space-y-4">
+            <div class="misconception-card corrected p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <p class="text-sm font-semibold text-red-400 mb-2">Misconception: <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> is just a toy and not real programming.</p>
+              <p class="text-sm text-theme-muted"><span class="text-green-400 font-semibold">Truth:</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> teaches real programming concepts including sequences, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('loop')">Loop</span>, conditions, variables, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('event')">Event</span>, and parallelism. MIT designed <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> specifically to lower the barrier to entry while teaching transferable computational thinking skills.</p>
+            </div>
+            <div class="misconception-card corrected p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <p class="text-sm font-semibold text-red-400 mb-2">Misconception: <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> can only make simple games.</p>
+              <p class="text-sm text-theme-muted"><span class="text-green-400 font-semibold">Truth:</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> can create complex projects including platformers, multiplayer games, physics simulations, chatbots, music synthesizers, and even simple artificial intelligence demonstrations.</p>
+            </div>
+            <div class="misconception-card corrected p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <p class="text-sm font-semibold text-red-400 mb-2">Misconception: You need to know how to type to use <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span>.</p>
+              <p class="text-sm text-theme-muted"><span class="text-green-400 font-semibold">Truth:</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> is visual block-based programming. You do not type any code at all — you drag, drop, and snap <span class="vocab cursor-pointer" onclick="scrollToVocabulary('block')">Block</span> together. This is why it works well for young children and beginners.</p>
+            </div>
+            <div class="misconception-card corrected p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <p class="text-sm font-semibold text-red-400 mb-2">Misconception: <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> is not used in real computer science education.</p>
+              <p class="text-sm text-theme-muted"><span class="text-green-400 font-semibold">Truth:</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch')">Scratch</span> is used in introductory computer science courses at universities including Harvard, UC Berkeley, and MIT. It is also the foundation of the AP Computer Science Principles curriculum.</p>
+            </div>
+            </div>
+          </div>
+        </section>
+
+<section class="mt-6 lg:mt-10 reveal" id="knowledge-check">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
+            <div class="mt-6 space-y-6">
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">1. What is a character or object in Scratch called?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Actor</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite')">Sprite</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Element</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Node</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite')">Sprite</span></p>
+              </div>
+<div class="kb-check">
+                <p class="text-sm font-semibold text-theme">2. Which group developed Scratch?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> Google Education</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> MIT Media Lab</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> Microsoft Coding</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> Stanford CS</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> MIT Media Lab</p>
+              </div>
+<div class="kb-check">
+                <p class="text-sm font-semibold text-theme">3. What starts a script execution in Scratch?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> A closing block</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> An event block (like Green Flag)</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> A variable block</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> A math block</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> An event block (like Green Flag)</p>
+              </div>
+            </div>
+            <div class="mt-6 text-center">
+              <button type="button" id="reveal-answers-btn" class="btn-primary magnetic-btn text-sm py-3 px-6">Show Answers</button>
+            </div>
+            <script>
+              (function() {
+                var btn = document.getElementById('reveal-answers-btn');
+                if (btn) {
+                  btn.addEventListener('click', function() {
+                    var answers = document.querySelectorAll('.kb-answer');
+                    var hidden = false;
+                    answers.forEach(function(a) { if (!a.classList.contains('revealed')) hidden = true; });
+                    answers.forEach(function(a) { a.classList.toggle('revealed', hidden); });
+                    btn.textContent = hidden ? 'Hide Answers' : 'Show Answers';
+                  });
+                }
+              })();
+            </script>
+          </div>
+        </section>
+
+                                                          <section class="mt-12 lg:mt-20 reveal">
+            <div class="glass-panel p-6 lg:p-8">
+              <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Chapter Navigation</h2>
+              <div class="mt-4 lg:mt-6 flex flex-col lg:flex-row items-center justify-between gap-4">
+                <span></span>
+                <a href="scratch-programming.html" class="text-sm text-brand-300 hover:text-theme transition-colors inline-flex items-center gap-1 py-2">&larr; Back to Module Overview</a>
+                <a href="chapter-2-the-scratch-interface.html" class="btn-primary magnetic-btn text-sm py-3 px-6 inline-flex items-center gap-2">Next: Chapter 2 &mdash; The Scratch Interface</a>
+              </div>
+            </div>
+          </section>
+
+</article>
+    </main>
+
+    <footer class="border-t border-theme pb-28 lg:pb-16 pt-16">
+      <div class="px-5 lg:max-w-[1600px] lg:mx-auto lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-4 lg:gap-12">
+          <div class="lg:col-span-2">
+            <a href="../../../../index.html" class="flex items-center gap-2.5">
+              <img src="../../../../assets/brand/tile-light.svg" alt="Consica Labs" class="h-7 html-logo-light max-w-full">
+              <img src="../../../../assets/brand/tile-dark.svg" alt="Consica Labs" class="h-7 html-logo-dark max-w-full">
+              <span class="font-display font-bold text-xl tracking-tight uppercase">Consica Labs</span>
+            </a>
+            <p class="mt-3 text-sm text-theme-muted max-w-sm">Software &middot; EdTech &middot; SaaS &middot; Innovation Lab. Building trust through intelligent technology.</p>
+          </div>
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-theme-faint mb-4">Products</h4>
+            <ul class="space-y-2 text-sm text-theme-muted">
+              <li><a href="../../../academy.html" class="hover:text-theme transition-colors">Consica Academy</a></li>
+              <li><a href="../../../ai-systems.html" class="hover:text-theme transition-colors">AI Systems</a></li>
+              <li><a href="../../../lms.html" class="hover:text-theme transition-colors">LMS Platforms</a></li>
+              <li><a href="../../../school-systems.html" class="hover:text-theme transition-colors">School Systems</a></li>
+              <li><a href="../../../saas-tools.html" class="hover:text-theme transition-colors">SaaS Tools</a></li>
+              <li><a href="../../../enterprise.html" class="hover:text-theme transition-colors">Enterprise Software</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-theme-faint mb-4">Academy</h4>
+            <ul class="space-y-2 text-sm text-theme-muted">
+              <li><a href="../../explorer-pack.html" class="hover:text-theme transition-colors">Explorer Pack</a></li>
+              <li><a href="../../builder-pack.html" class="hover:text-theme transition-colors">Builder Pack</a></li>
+              <li><a href="../../../../index.html#contact" class="hover:text-theme transition-colors">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-theme flex flex-col gap-4 lg:flex-row lg:justify-between lg:items-center text-sm text-theme-faint">
+          <p>&copy; 2026 Consica Labs. All rights reserved.</p>
+          <p>info@consicalabs.com</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="../../../../shared/data/brand.js" defer></script>
+  <script src="../../../../shared/data/products.js" defer></script>
+  <script src="../../../../shared/utils/dom.js" defer></script>
+  <script src="../../../../shared/utils/accessibility.js" defer></script>
+  <script src="../../../../shared/scripts/animation-engine.js" defer></script>
+  <script src="../../../../shared/scripts/static-init.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#006a60">
+  <title>Chapter 11: Instruction Sets | Consica Academy</title>
+  <meta name="description" content="Chapter 11: Instruction Sets. x86, ARM, RISC-V and how CPUs speak different languages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#0959C8',
+              50: '#E8F1FC', 100: '#C5DBF7', 200: '#8EB8EF', 300: '#5694E4',
+              400: '#2475D9', 500: '#0959C8', 600: '#0747A3', 700: '#05367A',
+              800: '#032652', 900: '#021629',
+            },
+            surface: { dark: '#0A0E17', darker: '#060910', card: 'rgba(255,255,255,0.04)', glass: 'rgba(255,255,255,0.06)' },
+          },
+          fontFamily: { display: ['Poppins', 'system-ui', 'sans-serif'], body: ['Inter', 'system-ui', 'sans-serif'] },
+          boxShadow: { glow: '0 0 60px rgba(9, 89, 200, 0.25)', 'glow-lg': '0 0 100px rgba(9, 89, 200, 0.35)', glass: '0 8px 32px rgba(0, 0, 0, 0.24)' },
+        },
+      },
+    };
+  </script>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('consica-theme');
+      var theme = stored || 'dark';
+      if (!stored && window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add(theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../../shared/styles/base.css">
+  <link rel="stylesheet" href="../../../../shared/styles/animations.css">
+  <link rel="stylesheet" href="../../../../shared/styles/theme-overrides.css">
+  <link rel="icon" type="image/svg+xml" href="../../../../assets/icons/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/icons/favicon-32.png"><link rel="apple-touch-icon" href="../../../../assets/icons/apple-touch-icon.png">
+  <style>
+    .static-main { padding-top: var(--nav-height); }
+    .static-main section { scroll-margin-top: calc(var(--nav-height) + 1rem); }
+    @media (max-width: 1024px) {
+      .static-main { padding-top: 3.5rem; }
+      .static-main section { scroll-margin-top: 4rem; }
+      .static-main .glass-panel { border-radius: 1rem; }
+    }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .mobile-bottom-nav { box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.35); }
+    #mobile-drawer aside { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+    .safe-top { padding-top: env(safe-area-inset-top, 0); }
+    @media (hover: none) { .card-3d:hover { transform: none !important; } }
+    .lesson-heading { scroll-margin-top: calc(var(--nav-height) + 1.5rem); }
+    .vocab-table th { background: rgba(9, 89, 200, 0.12); font-weight: 600; text-align: left; padding: 0.75rem 1rem; }
+    .vocab-table td { padding: 0.75rem 1rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+    .vocab-table tr:hover td { background: rgba(9, 89, 200, 0.04); }
+    .kb-check { border-left: 3px solid rgba(9, 89, 200, 0.25); padding-left: 1rem; }
+    .kb-check p { margin-bottom: 0.25rem; }
+    .kb-answer { display: none; }
+    .kb-answer.revealed { display: block; }
+  
+    .vocab { color: #3b82f6; font-weight: 500; }
+  
+@media(max-width:640px){
+  .vocab-table,.vocab-table thead,.vocab-table tbody,.vocab-table tr,.vocab-table td{display:block}
+  .vocab-table thead{display:none}
+  .vocab-table tr{padding:.75rem;margin-bottom:.5rem;background:rgba(9,89,246,.02);border:1px solid rgba(9,89,246,.1);border-radius:.75rem}
+  .vocab-table td{padding:.25rem 0;border:none}
+  .vocab-table td:first-child{font-weight:600;font-size:.875rem;padding-bottom:.125rem}
+  .vocab-table td:last-child{font-size:.8125rem;padding-top:0}
+  .vocab-table td:first-child::before{content:'Term: ';font-weight:400;font-size:.75rem;color:rgba(255,255,255,.4)}
+  .vocab-table td:last-child::before{content:'Definition: ';font-weight:400;font-size:.75rem;color:rgba(255,255,255,.4);display:block;margin-top:.25rem}
+}
+
+.glass-panel{overflow-wrap:break-word;word-break:break-word}</style>
+</head>
+<body class="font-body bg-surface-darker text-theme antialiased overflow-x-hidden scrollbar-none pb-16 lg:pb-0">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="app-loader" class="fixed inset-0 z-50 flex items-center justify-center bg-surface-darker">
+    <div class="flex flex-col items-center gap-4">
+      <div class="loader-ring" role="status" aria-label="Loading"></div>
+      <p class="text-sm text-theme-muted font-display tracking-wide">Consica Labs</p>
+    </div>
+  </div>
+
+  <div id="aurora-layer" class="aurora-layer pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+    <div class="aurora-blob aurora-blob-1"></div>
+    <div class="aurora-blob aurora-blob-2"></div>
+    <div class="aurora-blob aurora-blob-3"></div>
+    <div class="aurora-mesh"></div>
+  </div>
+
+  <div id="app-root" class="relative z-10 min-h-screen">
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav safe-top">
+      <nav class="max-w-[1600px] mx-auto px-5 lg:px-8 h-14 lg:h-[var(--nav-height)] flex items-center justify-between" aria-label="Main navigation">
+        <a href="../../../../index.html" class="flex items-center gap-2.5">
+          <span id="main-logo-trigger" class="flex items-center">
+            <img src="../../../../assets/brand/tile-light.svg" alt="Consica Labs" class="h-6 lg:h-7 html-logo-light max-w-full">
+            <img src="../../../../assets/brand/tile-dark.svg" alt="Consica Labs" class="h-6 lg:h-7 html-logo-dark max-w-full">
+          </span>
+          <span class="font-display font-bold text-base lg:text-lg tracking-tight uppercase">Consica Labs</span>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="../../../../index.html#hero" class="nav-link text-sm">Home</a>
+          <a href="../../../../index.html#products" class="nav-link text-sm">Products</a>
+          <a href="../../../../index.html#services" class="nav-link text-sm">Services</a>
+          <a href="../../../../index.html#vision" class="nav-link text-sm">Philosophy</a>
+          <a href="../../../../index.html#team" class="nav-link text-sm">Team</a>
+          <a href="../../../../index.html#lab" class="nav-link text-sm">Lab</a>
+          <a href="../../../../index.html#testimonials" class="nav-link text-sm">Testimonials</a>
+          <a href="../../../../index.html#careers" class="nav-link text-sm">Careers</a>
+          <a href="../../../../index.html#contact" class="nav-link text-sm">Contact</a>
+        </div>
+        <div class="nav-actions flex items-center gap-3">
+          <button type="button" class="theme-toggle-btn p-2 rounded-lg glass-panel text-theme-muted hover:text-theme transition-colors" aria-label="Toggle theme">
+            <svg class="w-5 h-5 theme-show-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+            </svg>
+            <svg class="w-5 h-5 theme-show-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+          <a href="../../../../index.html#contact" class="btn-primary magnetic-btn text-sm py-3 px-5 hidden sm:inline-flex">Contact</a>
+          <button type="button" id="mobile-menu-btn" class="p-2 rounded-lg glass-panel lg:hidden" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <div id="logo-branding-overlay" class="logo-overlay"><img class="max-w-full" src="../../../../assets/images/consica.png" alt="Consica Labs"></div>
+
+    <div id="mobile-drawer" class="fixed inset-0 z-50 translate-x-full transition-transform duration-300" aria-hidden="true" inert>
+      <div class="absolute inset-0 bg-black/60" id="drawer-backdrop"></div>
+      <aside class="absolute right-0 top-0 bottom-0 w-[min(100%,320px)] glass-panel border-l border-theme p-6 flex flex-col">
+        <div class="flex justify-between items-center mb-8"><span class="font-display font-semibold">Menu</span><button type="button" id="mobile-menu-close" class="p-2" aria-label="Close menu">&times;</button></div>
+        <div class="flex flex-col gap-4">
+          <a href="../../../../index.html#hero" class="mobile-nav-link text-lg text-theme-soft py-2">Home</a>
+          <a href="../../../../index.html#products" class="mobile-nav-link text-lg text-theme-soft py-2">Products</a>
+          <a href="../../../../index.html#services" class="mobile-nav-link text-lg text-theme-soft py-2">Services</a>
+          <a href="../../../../index.html#vision" class="mobile-nav-link text-lg text-theme-soft py-2">Philosophy</a>
+          <a href="../../../../index.html#team" class="mobile-nav-link text-lg text-theme-soft py-2">Team</a>
+          <a href="../../../../index.html#lab" class="mobile-nav-link text-lg text-theme-soft py-2">Lab</a>
+          <a href="../../../../index.html#testimonials" class="mobile-nav-link text-lg text-theme-soft py-2">Testimonials</a>
+          <a href="../../../../index.html#careers" class="mobile-nav-link text-lg text-theme-soft py-2">Careers</a>
+          <a href="../../../../index.html#contact" class="mobile-nav-link text-lg text-theme-soft py-2">Contact</a>
+        </div>
+        <div class="drawer-contact-row mt-auto pt-6 flex flex-col gap-3"><a href="../../../../index.html#contact" class="btn-primary magnetic-btn text-center w-full">Contact</a></div>
+      </aside>
+    </div>
+
+    <nav class="mobile-bottom-nav fixed bottom-0 left-0 right-0 z-40 glass-nav pb-safe lg:hidden" aria-label="Quick navigation">
+      <div class="flex justify-around items-center h-16 px-2">
+        <a href="../../../../index.html#hero" class="bottom-nav-item flex flex-col items-center gap-0.5 text-theme-faint hover:text-brand-300 transition-colors min-w-[64px] py-1">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H5v-9.5z"/></svg>
+          <span class="text-[10px] font-medium">Home</span>
+        </a>
+        <a href="../../../../index.html#products" class="bottom-nav-item flex flex-col items-center gap-0.5 text-theme-faint hover:text-brand-300 transition-colors min-w-[64px] py-1">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+          <span class="text-[10px] font-medium">Products</span>
+        </a>
+        <a href="../../../../index.html#services" class="bottom-nav-item flex flex-col items-center gap-0.5 text-theme-faint hover:text-brand-300 transition-colors min-w-[64px] py-1">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>
+          <span class="text-[10px] font-medium">Services</span>
+        </a>
+        <a href="../../../../index.html#contact" class="bottom-nav-item flex flex-col items-center gap-0.5 text-theme-faint hover:text-brand-300 transition-colors min-w-[64px] py-1">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16v12H4V6l8 7 8-7"/></svg>
+          <span class="text-[10px] font-medium">Contact</span>
+        </a>
+      </div>
+    </nav>
+
+    <main id="main-content" class="static-main">
+      <article class="px-5 pt-12 pb-6 lg:px-8 lg:pt-24 lg:pb-16 max-w-[1600px] mx-auto">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 uppercase tracking-wide">Chapter 11</span>
+          <span class="h-px flex-1 bg-gradient-to-r from-brand-500/30 to-transparent"></span>
+        </div>
+
+        <h1 class="section-title text-3xl tracking-tight leading-tight lg:text-5xl">Instruction Sets</h1>
+        <p class="mt-2.5 text-[14px] lg:mt-4 lg:text-xl text-brand-200">x86, ARM, RISC-V and how CPUs speak different languages</p>
+
+        <section class="mt-8 lg:mt-12 reveal" id="introduction">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Every CPU understands a specific <span class="text-brand-200">language</span> — a set of commands that it can execute. This language is called the <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">Instruction</span> Set Architecture (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span>)</span>, and it defines the fundamental operations a processor can perform: arithmetic, data movement, control flow, and input/output. Just as humans speak different languages, CPUs from different families speak different <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISAs</span>.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> acts as the boundary between hardware and software. Programmers do not need to know the intricate details of a CPU's microarchitecture — they just need to know what <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> are available. A program compiled for the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> will run on any <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> processor, whether it is an Intel Core i9 or an AMD Ryzen 9, because both implement the same <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span>. However, that same program will not run on an <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span>-based Apple M2 chip without emulation or recompilation.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              The choice of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> has enormous implications for <span class="vocab cursor-pointer" onclick="scrollToVocabulary('compatibility')">compatibility</span>, performance, power efficiency, and ecosystem. In this chapter, we explore the three major <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISAs</span> that dominate modern computing: <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span></span> (the incumbent in desktops and servers), <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span></span> (the leader in mobile and increasingly in laptops), and <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc-v')">RISC-V</span></span> (the open-source newcomer poised to disrupt the industry).
+            </p>
+          </div>
+        </section>
+
+        <section class="mt-6 lg:mt-10 reveal" id="how-it-works">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
+
+            <div class="mt-4 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+              <p class="text-sm text-theme-muted">An <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> is like a restaurant menu. The menu lists all the dishes (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span>) the kitchen can prepare. You can order any combination of these dishes, and the kitchen will prepare them using its own internal recipes (microarchitecture). Two restaurants might have the same menu but prepare the dishes very differently behind the scenes. As long as the menu items are the same, you can go to either restaurant and get the same result.</p>
+            </div>
+
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+              <p class="text-sm font-semibold text-brand-200 mb-3">Household Object Analogy</p>
+              <p class="text-sm text-theme-muted">Think of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instruction</span> sets like international power plug types. Type A plugs (two flat pins) work in North America, while Type G (three rectangular pins) work in the UK. If you have a device with a Type A plug, you need an adapter to use it in a Type G socket — just like software compiled for <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> needs emulation to run on <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span>. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> is the shape of the plug, and the operating system is the adapter.</p>
+            </div>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Deeper Dive</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">Instruction</span> set architectures fall into two broad categories: <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('cisc')">CISC</span></span> (Complex <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">Instruction</span> Set Computer) and <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span></span> (Reduced <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">Instruction</span> Set Computer). <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cisc')">CISC</span> architectures like <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> provide many complex <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> that can do multiple things at once — for example, a single <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instruction</span> might load data from memory, perform arithmetic, and store the result back. This makes individual <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> powerful but complex to decode and execute.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> architectures like <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc-v')">RISC-V</span> take the opposite approach: they provide a small set of simple, uniform <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> that each do one thing. A <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> program needs more <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> to accomplish the same task as a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cisc')">CISC</span> program, but each <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instruction</span> executes very quickly — often in a single clock cycle. This simplicity makes <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> CPUs easier to design, more power-efficient, and easier to pipeline. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> philosophy has largely won the architectural debate, and even modern <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> CPUs internally decode their complex <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> into simpler <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span>-like micro-operations.
+            </p>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">x86: The Desktop and Server Standard</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              The <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span></span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> originated with Intel's 8086 processor in 1978 and has evolved through decades of backward-compatible extensions. Today, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> (in its 64-bit form, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span>-64 or AMD64) powers the vast majority of desktop PCs, laptops, and cloud servers. Its dominance is driven by an enormous software ecosystem: Windows, Linux, and thousands of applications have been compiled for <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> over four decades.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              One of the most important extensions to <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> is <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('simd')">SIMD</span></span> (Single <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">Instruction</span>, Multiple Data) — <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instruction</span> sets like SSE and AVX that allow the CPU to perform the same operation on multiple data elements in a single <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instruction</span>. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('simd')">SIMD</span> is crucial for multimedia processing, scientific computing, and machine learning. Modern <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> CPUs also include specialised <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> for cryptography (AES-NI), virtualisation (VT-x/AMD-V), and random number generation.
+            </p>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">ARM: The Mobile and Efficiency Leader</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span></span> (originally Acorn <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> Machine, now Advanced <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> Machines) is a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> that dominates the mobile and embedded world. Over 200 billion <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span>-based chips have been shipped, powering nearly every smartphone, tablet, and IoT device. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM's</span> key advantage is power efficiency — its clean <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> design consumes far less energy than <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> for equivalent tasks, which is critical for battery-powered devices.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> Holdings does not manufacture chips; it licenses the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> design to companies like Apple, Qualcomm, Samsung, and NVIDIA. This licensing model has created a vast ecosystem of custom chip designs — from Apple's M-series processors (which combine high-performance and efficiency cores) to Qualcomm's Snapdragon chips for Android phones. The latest ARMv9 architecture adds features like Scalable Vector Extensions (SVE) for HPC and AI workloads.
+            </p>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">RISC-V: The Open-Source Revolution</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc-v')">RISC-V</span></span> (pronounced "risk-five") is a free and open <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> that anyone can use without paying licensing fees. Developed at UC Berkeley starting in 2010, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc-v')">RISC-V</span> is designed to be modular and extensible — a small base set of mandatory <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> (RV32I or RV64I) can be augmented with standard extensions for integer multiplication and division (M), atomic operations (A), single-precision floating point (F), and more.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc-v')">RISC-V's</span> open nature has sparked enormous interest across the industry. It allows companies to design custom processors without paying <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM's</span> licensing fees or being locked into Intel's proprietary ecosystem. Startups, research institutions, and even governments are investing in <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc-v')">RISC-V</span> as a strategic hedge against dependence on proprietary <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISAs</span>. While <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc-v')">RISC-V</span> has not yet reached parity with <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> in performance or software ecosystem, it is growing rapidly and is expected to be a major force in the coming decade.
+            </p>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Compatibility and Microcode</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('microcode')">Microcode</span></span> is a hidden layer of low-level <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> that sits between the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> and the CPU's hardware. It allows CPU designers to implement complex <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> as sequences of simpler micro-operations. More importantly, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('microcode')">microcode</span> can be updated via firmware patches, allowing CPU bugs to be fixed — or, controversially, performance to be reduced — after the chip has shipped. This is how Intel and AMD patched the Spectre and Meltdown vulnerabilities in 2018.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('compatibility')">Compatibility</span> between different CPUs that implement the same <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> is never perfect. There are subtle differences in how each microarchitecture handles edge cases — undefined behaviour in the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> specification, timing differences, and errata (documented bugs). Software that relies on undocumented behaviour may work on one CPU but not another. This is why <span class="vocab cursor-pointer" onclick="scrollToVocabulary('compatibility')">compatibility</span> testing is a critical part of software development, especially for low-level systems code like operating systems and hypervisors.
+            </p>
+
+            <div class="mt-5 p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+              <p class="text-sm font-semibold text-brand-200 mb-2">Key Insight</p>
+              <p class="text-sm text-theme-muted">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> is the contract between software and hardware. It is arguably the most important decision in computing because it determines which software can run on which hardware. The battle between <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span>, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span>, and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc-v')">RISC-V</span> is not just a technical one — it is a battle between business models, ecosystems, and visions of the future of computing.</p>
+            </div>
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Advanced</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              At a deeper level, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instruction</span> sets involves rules and patterns that engineers use worldwide. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> follows standards so different brands and devices can still work together. That is why your phone, school laptop, and game console can all connect to the same network or use the same apps.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> does not happen in a straight line. Systems often use backup paths, error checking, and retries so information arrives correctly. When something fails, smart <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> design helps the system recover instead of shutting down completely.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Scientists and engineers keep improving these systems every year — making them faster, safer, and more energy-efficient. The ideas you learn in this chapter are the same building blocks used in real data centers, robots, apps, and websites around the world.
+            </p></div>
+        </section>
+
+        <section class="mt-6 lg:mt-10 reveal" id="vocabulary">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Vocabulary Table</h2>
+            <div class="mt-4 overflow-x-auto">
+              <table class="vocab-table w-full text-sm">
+                <thead>
+                  <tr>
+                    <th class="text-theme">Term</th>
+                    <th class="text-theme">Definition</th>
+                  </tr>
+                </thead>
+                <tbody class="text-theme-muted">
+                  <tr id="vocab-isa"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span></td><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">Instruction</span> Set Architecture — the set of commands that a CPU can execute, forming the interface between software and hardware</td></tr>
+                  <tr id="vocab-x86"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span></td><td>A <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cisc')">CISC</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> originating with Intel's 8086, dominant in desktop PCs and servers since the 1980s</td></tr>
+                  <tr id="vocab-arm"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span></td><td>A <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> licensed to many manufacturers, dominant in mobile devices and increasingly in laptops</td></tr>
+                  <tr id="vocab-risc-v"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc-v')">RISC-V</span></td><td>A free, open <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> designed at UC Berkeley, gaining rapid adoption across many sectors</td></tr>
+                  <tr id="vocab-instruction"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">Instruction</span></td><td>A single command in the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> that tells the CPU to perform a specific operation</td></tr>
+                  <tr id="vocab-simd"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('simd')">SIMD</span></td><td>Single <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">Instruction</span>, Multiple Data — an extension that performs the same operation on multiple data elements simultaneously</td></tr>
+                  <tr id="vocab-microcode"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('microcode')">Microcode</span></td><td>A low-level <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instruction</span> layer that translates complex <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> into simple hardware control signals</td></tr>
+                  <tr id="vocab-compatibility"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('compatibility')">Compatibility</span></td><td>The ability of software compiled for one <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> to run on different processors that implement the same <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span></td></tr>
+                  <tr id="vocab-cisc"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('cisc')">CISC</span></td><td>Complex <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">Instruction</span> Set Computer — an <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> philosophy with many powerful, multi-step <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> (e.g., <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span>)</td></tr>
+                  <tr id="vocab-risc"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span></td><td>Reduced <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">Instruction</span> Set Computer — an <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> philosophy with simple, uniform, single-cycle <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> (e.g., <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-6 lg:mt-10 reveal" id="fun-facts">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Fun Facts</h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6V2m0 4a8 8 0 100 16 8 8 0 000-16z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> has accumulated over 1,000 different <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> in its 40+ year history. The original 8086 had just 117 <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span>. Many of the newer <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> are for specialised tasks like vector processing, cryptography, and virtualisation that simply did not exist in 1978.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted">Apple's transition from <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> to <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> (announced in 2020) was completed in just two years — a remarkable feat. The Rosetta 2 dynamic binary translator allowed existing <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> software to run on <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> at surprisingly good performance, smoothing the transition for users and developers.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc-v')">RISC-V</span> is so simple that a basic implementation can be built by university students as a class project. The core specification is only about 250 pages, compared to thousands of pages for <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span>. This simplicity makes it ideal for educational purposes and custom embedded designs.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted">The name "<span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span>" originally stood for "Acorn <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> Machine" because the first <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> processor was developed by Acorn Computers in the UK in 1985. The company was so small that the ARM1 prototype was famously fabricated on a Sunday to save costs on the university's chip fabrication line.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instruction</span> encoding is famously irregular — <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> vary from 1 to 15 bytes long, and decoding them is one of the most complex parts of an <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> CPU. In contrast, all <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> (AArch64) <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span> are exactly 4 bytes (32 bits), making decoding and pipelining much simpler.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-6 lg:mt-10 reveal" id="interactive-diagram">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to explore Instruction Sets.</p>
+            <a href="diagrams/diagram-11-instruction-sets/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>Instruction Sets</strong>. It shows a comparison of different instruction set architectures (RISC vs CISC) and how instructions are formatted.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>toggle between RISC and CISC; watch the same program compile into different instruction patterns; compare complexity</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>an instruction set defines the basic operations a CPU can perform — RISC uses simple, fast instructions while CISC uses complex, powerful ones</span>
+            </li>
+            </ul>
+            </div>
+          </div>
+        </section>
+<section class="mt-6 lg:mt-10 reveal" id="knowledge-check">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
+
+            <div class="mt-6 space-y-6">
+
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">1. What is the main difference between <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cisc')">CISC</span> and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISAs</span>?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cisc')">CISC</span> is faster, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> is slower</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cisc')">CISC</span> has complex, multi-step <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span>; <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> has simple, single-cycle <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cisc')">CISC</span> is open-source, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> is proprietary</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cisc')">CISC</span> uses 64-bit, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> uses 32-bit</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cisc')">CISC</span> has complex, multi-step <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span>; <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc')">RISC</span> has simple, single-cycle <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instructions</span></p>
+              </div>
+
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">2. Why is software compiled for <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> not directly compatible with <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> processors?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> processors are physically smaller</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> use different <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instruction</span> set architectures — the software speaks a language the hardware does not understand</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> processors cannot run 64-bit code</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> The operating system prevents cross-platform execution</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span> use different <span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction')">instruction</span> set architectures — the software speaks a language the hardware does not understand</p>
+              </div>
+
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">3. What makes <span class="vocab cursor-pointer" onclick="scrollToVocabulary('risc-v')">RISC-V</span> unique compared to <span class="vocab cursor-pointer" onclick="scrollToVocabulary('x86')">x86</span> and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('arm')">ARM</span>?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> It is the fastest <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> in the world</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> It is a proprietary standard owned by a single company</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> It is a free, open <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> that anyone can use without licensing fees</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> It only supports embedded microcontrollers</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> It is a free, open <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isa')">ISA</span> that anyone can use without licensing fees</p>
+              </div>
+
+            </div>
+
+            <div class="mt-6 text-center">
+              <button type="button" id="reveal-answers-btn" class="btn-primary magnetic-btn text-sm py-3 px-6">Show Answers</button>
+            </div>
+
+            <script>
+              (function() {
+                var btn = document.getElementById('reveal-answers-btn');
+                if (btn) {
+                  btn.addEventListener('click', function() {
+                    var answers = document.querySelectorAll('.kb-answer');
+                    var hidden = false;
+                    answers.forEach(function(a) {
+                      if (!a.classList.contains('revealed')) hidden = true;
+                    });
+                    answers.forEach(function(a) {
+                      a.classList.toggle('revealed', hidden);
+                    });
+                    btn.textContent = hidden ? 'Hide Answers' : 'Show Answers';
+                  });
+                }
+              })();
+            </script>
+          </div>
+        </section>
+
+                                                                                  <section class="mt-12 lg:mt-20 reveal">
+            <div class="glass-panel p-6 lg:p-8">
+              <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Chapter Navigation</h2>
+              <div class="mt-4 lg:mt-6 flex flex-col lg:flex-row items-center justify-between gap-4">
+                <a href="chapter-10-cores-and-threads.html" class="text-sm text-brand-300 hover:text-theme transition-colors inline-flex items-center gap-1 py-2">&larr; Previous: Chapter 10</a>
+                <a href="cpu-components.html" class="text-sm text-brand-300 hover:text-theme transition-colors inline-flex items-center gap-1 py-2">&larr; Back to Module Overview</a>
+                <a href="chapter-12-cpu-performance.html" class="btn-primary magnetic-btn text-sm py-3 px-6 inline-flex items-center gap-2">Next: Chapter 12 &mdash; CPU Performance</a>
+              </div>
+            </div>
+          </section>
+
+      </article>
+    </main>
+
+    <footer class="border-t border-theme pb-28 lg:pb-16 pt-16">
+      <div class="px-5 lg:max-w-[1600px] lg:mx-auto lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-4 lg:gap-12">
+          <div class="lg:col-span-2">
+            <a href="../../../../index.html" class="flex items-center gap-2.5">
+              <img src="../../../../assets/brand/tile-light.svg" alt="Consica Labs" class="h-7 html-logo-light max-w-full">
+              <img src="../../../../assets/brand/tile-dark.svg" alt="Consica Labs" class="h-7 html-logo-dark max-w-full">
+              <span class="font-display font-bold text-xl tracking-tight uppercase">Consica Labs</span>
+            </a>
+            <p class="mt-3 text-sm text-theme-muted max-w-sm">Software &middot; EdTech &middot; SaaS &middot; Innovation Lab. Building trust through intelligent technology.</p>
+          </div>
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-theme-faint mb-4">Products</h4>
+            <ul class="space-y-2 text-sm text-theme-muted">
+              <li><a href="../../../academy.html" class="hover:text-theme transition-colors">Consica Academy</a></li>
+              <li><a href="../../../ai-systems.html" class="hover:text-theme transition-colors">AI Systems</a></li>
+              <li><a href="../../../lms.html" class="hover:text-theme transition-colors">LMS Platforms</a></li>
+              <li><a href="../../../school-systems.html" class="hover:text-theme transition-colors">School Systems</a></li>
+              <li><a href="../../../saas-tools.html" class="hover:text-theme transition-colors">SaaS Tools</a></li>
+              <li><a href="../../../enterprise.html" class="hover:text-theme transition-colors">Enterprise Software</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-theme-faint mb-4">Academy</h4>
+            <ul class="space-y-2 text-sm text-theme-muted">
+              <li><a href="../../explorer-pack.html" class="hover:text-theme transition-colors">Explorer Pack</a></li>
+              <li><a href="../../builder-pack.html" class="hover:text-theme transition-colors">Builder Pack</a></li>
+              <li><a href="../../../../index.html#contact" class="hover:text-theme transition-colors">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-theme flex flex-col gap-4 lg:flex-row lg:justify-between lg:items-center text-sm text-theme-faint">
+          <p>&copy; 2026 Consica Labs. All rights reserved.</p>
+          <p>info@consicalabs.com</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../../../shared/data/brand.js" defer></script>
+  <script src="../../../../shared/data/products.js" defer></script>
+  <script src="../../../../shared/utils/dom.js" defer></script>
+  <script src="../../../../shared/utils/accessibility.js" defer></script>
+  <script src="../../../../shared/scripts/animation-engine.js" defer></script>
+  <script src="../../../../shared/scripts/static-init.js" defer></script>
+</body>
+
+</html>
