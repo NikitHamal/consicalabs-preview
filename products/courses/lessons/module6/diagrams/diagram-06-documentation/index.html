@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Documentation — Interactive Diagram | Consica Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<!--lab:head-->
+<link rel="icon" href="../../../../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../../../../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0959c8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../../../../../shared/lab/css/diagram.css">
+<!--/lab:head-->
+</head>
+<body>
+<!--lab:bar-->
+<div class="lab-bar"><a class="lab-home" href="../../../../../../index.html" aria-label="Consica Labs home"><img src="../../../../../../assets/icons/favicon-32.png" alt="" width="32" height="32">Consica Labs</a><a href="../../building-websites.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Module</a></div>
+<!--/lab:bar-->
+<div id="skeleton" class="skeleton" role="status" aria-label="Loading diagram">
+<div class="skeleton-shimmer"></div>
+<div class="skeleton-body">
+<div class="skeleton-title"></div>
+<div class="skeleton-visual"></div>
+<div class="skeleton-controls"><div class="skeleton-btn"></div><div class="skeleton-btn"></div></div>
+</div>
+</div>
+<div id="error-boundary" class="error-boundary" role="alert" hidden>
+<div class="error-icon">&#9888;</div>
+<h2>Something went wrong</h2>
+<p id="error-message">Unable to load the diagram.</p>
+<button onclick="location.reload()" class="btn-primary">Reload</button>
+</div>
+<div id="app" class="app-container" hidden>
+<div class="app-header">
+<div class="header-toolbar"><button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">&#9790;</button></div>
+<h1 class="diagram-title">Documentation</h1>
+<p class="diagram-subtitle">Code Documentation and Wikis</p>
+<p class="diagram-desc">See how inline comments flow into API docs and knowledge wikis.</p>
+<div class="speed-control"><label for="speed-slider">Speed: <span id="speed-label" class="speed-value">1x</span></label>
+<input type="range" id="speed-slider" min="0" max="16" value="4" class="speed-slider" aria-label="Animation speed"></div>
+</div>
+<div id="svg-container" class="svg-container" role="img" aria-label="Documentation visualization"></div>
+<div id="info-panel" class="info-panel" role="dialog" aria-label="Component details" aria-hidden="true" hidden>
+<div class="info-header"><h3 id="info-title"></h3><button id="info-close" class="icon-btn info-close" aria-label="Close">&times;</button></div>
+<div id="info-content" class="info-content"></div>
+</div>
+<section class="challenge-section" aria-label="Knowledge check">
+<h2 class="challenge-title">Knowledge Check</h2>
+<div id="challenge-container" class="challenge-container"></div>
+<button id="submit-challenge" class="btn-primary challenge-btn">Submit Answers</button>
+</section>
+<div id="completion-overlay" class="completion-overlay" role="alertdialog" aria-modal="true" aria-label="Results" hidden>
+<div class="completion-card">
+<div class="completion-icon">&#127942;</div>
+<h2 id="completion-title" class="completion-title">Great Job!</h2>
+<p id="completion-score" class="completion-score"></p>
+<p id="completion-message" class="completion-message"></p>
+<button id="completion-close" class="btn-primary completion-btn">Continue</button>
+</div>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

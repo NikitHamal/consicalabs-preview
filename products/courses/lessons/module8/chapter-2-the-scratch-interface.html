@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8ff">
+<title>The Scratch Interface | Scratch Programming | Consica Academy</title>
+<meta name="description" content="Navigating panels and coding grids">
+<link rel="canonical" href="https://consicalabs.com/products/courses/lessons/module8/chapter-2-the-scratch-interface.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module8/chapter-2-the-scratch-interface.html"><meta property="og:title" content="The Scratch Interface | Scratch Programming | Consica Academy"><meta property="og:description" content="Navigating panels and coding grids"><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../../assets/icons/favicon.svg" type="image/svg+xml" id="fav">
+<link rel="icon" href="../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('consica-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme',t);r.classList.add(t,'js');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0b1017':'#f5f8ff'})()</script>
+<link rel="stylesheet" href="../../../../shared/lab/css/tokens.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/shapes.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/base.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/components.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/utilities.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/legacy.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/course.css">
+<style>.revealed{display:block}
+#introduction .vocab, #how-it-works .vocab{color:#3b82f6!important;font-weight:500}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl-mark" viewBox="86 70 1395 1428"><path fill="currentColor" fill-rule="evenodd" d="M868 73.3A714 714 0 1 0 800 1498H1481V1193H800A409 409 0 1 1 868 380.7Z M868 587.4V657A479 479 0 0 0 953 926A208 208 0 1 1 868 587.4Z M931 73H1218V657A129 127 0 0 0 1347 784H1481V1071H1347A416 414 0 0 1 931 657Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="brand" href="../../../../index.html" aria-label="Consica Labs home"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span><span class="brand-name">Consica Labs</span></a>
+    <nav class="bar-nav" aria-label="Primary">
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-products">Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <a class="bar-link is-on" href="../../../../products/academy.html" aria-current="page">Academy</a>
+      <a class="bar-link" href="../../../../services.html">Services</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-company">Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+    </nav>
+    <div class="bar-end">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn btn-sm bar-cta" href="../../../../contact.html">Contact us</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <i class="bar-prog" aria-hidden="true"></i>
+  <div class="mega" id="mm-products" hidden>
+    <div class="mega-in">
+      <div class="mm-grid"><a class="mm-row" href="../../../../products/academy.html">
+        <span class="ico shp shp-cookie t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+        <span class="mm-text"><b>Consica Academy</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/ai-systems.html">
+        <span class="ico shp shp-flower t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+        <span class="mm-text"><b>AI Systems</b><i>Intelligence</i></span></a><a class="mm-row" href="../../../../products/lms.html">
+        <span class="ico shp shp-sunny t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg></span>
+        <span class="mm-text"><b>LMS Platforms</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/school-systems.html">
+        <span class="ico shp shp-clover t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg></span>
+        <span class="mm-text"><b>School Systems</b><i>Education</i></span></a><a class="mm-row" href="../../../../products/saas-tools.html">
+        <span class="ico shp shp-burst t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>
+        <span class="mm-text"><b>SaaS Tools</b><i>SaaS</i></span></a><a class="mm-row" href="../../../../products/enterprise.html">
+        <span class="ico shp shp-pebble t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg></span>
+        <span class="mm-text"><b>Enterprise Software</b><i>Enterprise</i></span></a></div>
+      <aside class="mm-feature">
+        <h3>Consica Academy</h3>
+        <div class="mm-chips">
+          <a class="chip" href="../../../../products/courses/explorer-pack.html">Explorer Pack</a>
+          <a class="chip" href="../../../../products/courses/builder-pack.html">Builder Pack</a>
+          <a class="chip" href="../../../../tools/index.html">Tools</a>
+        </div>
+        <a class="btn btn-sm mm-all" href="../../../../products/index.html">All products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </aside>
+    </div>
+  </div>
+  <div class="mega mega-sm" id="mm-company" hidden>
+    <div class="mega-in"><div class="mm-grid mm-grid-sm"><a class="mm-row" href="../../../../about.html">
+        <span class="ico shp shp-sunny t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <span class="mm-text"><b>About</b></span></a><a class="mm-row" href="../../../../team.html">
+        <span class="ico shp shp-clover t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span>
+        <span class="mm-text"><b>Team</b></span></a><a class="mm-row" href="../../../../lab.html">
+        <span class="ico shp shp-burst t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+        <span class="mm-text"><b>Innovation Lab</b></span></a><a class="mm-row" href="../../../../careers.html">
+        <span class="ico shp shp-pebble t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span>
+        <span class="mm-text"><b>Careers</b></span></a><a class="mm-row" href="../../../../contact.html">
+        <span class="ico shp shp-cookie t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></span>
+        <span class="mm-text"><b>Contact</b></span></a></div></div>
+  </div>
+</header>
+<div class="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-body">
+    <details class="sh-group"><summary>Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../products/academy.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>Consica Academy</span></a><a class="sh-link" href="../../../../products/ai-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>AI Systems</span></a><a class="sh-link" href="../../../../products/lms.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg><span>LMS Platforms</span></a><a class="sh-link" href="../../../../products/school-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg><span>School Systems</span></a><a class="sh-link" href="../../../../products/saas-tools.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>SaaS Tools</span></a><a class="sh-link" href="../../../../products/enterprise.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg><span>Enterprise Software</span></a><a class="sh-link" href="../../../../products/index.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>All products</span></a></div>
+    </details>
+    <a class="sh-top" href="../../../../products/academy.html">Academy</a>
+    <a class="sh-top" href="../../../../services.html">Services</a>
+    <details class="sh-group"><summary>Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../about.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>About</span></a><a class="sh-link" href="../../../../team.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Team</span></a><a class="sh-link" href="../../../../lab.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg><span>Innovation Lab</span></a><a class="sh-link" href="../../../../careers.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span>Careers</span></a><a class="sh-link" href="../../../../contact.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><span>Contact</span></a></div>
+    </details>
+  </div>
+  <div class="sheet-foot"><a class="btn sf-cta" href="../../../../contact.html">Contact us <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button><button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button></div></div></div>
+<main id="main" class="lesson reader">
+<header class="chero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../products/academy.html">Academy</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="scratch-programming.html">Module 08</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span aria-current="page">Chapter 02</span></nav>
+  <div class="chero-card tn-cobalt">
+    <div class="chero-text">
+      <span class="chip">Chapter 2 of 14</span>
+      <h1 class="display">The Scratch Interface</h1>
+      <p class="lede">Navigating panels and coding grids</p>
+      <div class="btn-pair"><a class="btn" href="diagrams/diagram-02-the-scratch-interfac/index.html">Open diagram <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-tonal" href="#knowledge-check">Take the quiz</a></div>
+    </div>
+    <div class="stats stats-in"><div class="stat"><b>9</b><span>Sections</span></div><div class="stat"><b>9</b><span>Terms</span></div><div class="stat"><b>3</b><span>Questions</span></div></div>
+  </div>
+</div></header>
+<div class="wrap ch-grid">
+  <aside class="ch-aside" aria-label="Chapter tools">
+    <details class="ch-box" open><summary>On this page <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc"><li><a href="#definition" data-spy="definition"><span>01</span>Definition</a></li><li><a href="#real-life-example" data-spy="real-life-example"><span>02</span>Real-Life Example</a></li><li><a href="#interactive-diagram" data-spy="interactive-diagram"><span>03</span>Interactive Diagram</a></li><li><a href="#introduction" data-spy="introduction"><span>04</span>Introduction</a></li><li><a href="#how-it-works" data-spy="how-it-works"><span>05</span>How It Works</a></li><li><a href="#vocabulary" data-spy="vocabulary"><span>06</span>Vocabulary Table</a></li><li><a href="#fun-facts" data-spy="fun-facts"><span>07</span>Fun Facts</a></li><li><a href="#misconceptions" data-spy="misconceptions"><span>08</span>Common Misconceptions</a></li><li><a href="#knowledge-check" data-spy="knowledge-check"><span>09</span>Knowledge Check</a></li></ol></details>
+    <details class="ch-box ch-box-mod"><summary>Module 08 <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc toc-ch"><li><a href="chapter-1-introduction-to-scratch.html" data-ch="m8c1"><span>01</span>Introduction to Scratch<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-the-scratch-interface.html" aria-current="page" data-ch="m8c2"><span>02</span>The Scratch Interface<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-sprites-and-stage.html" data-ch="m8c3"><span>03</span>Sprites and Stage<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-motion-blocks.html" data-ch="m8c4"><span>04</span>Motion Blocks<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-looks-blocks.html" data-ch="m8c5"><span>05</span>Looks Blocks<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-sound-blocks.html" data-ch="m8c6"><span>06</span>Sound Blocks<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-events.html" data-ch="m8c7"><span>07</span>Events<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-loops.html" data-ch="m8c8"><span>08</span>Loops<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-conditions.html" data-ch="m8c9"><span>09</span>Conditions<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-variables.html" data-ch="m8c10"><span>10</span>Variables<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-broadcast-messages.html" data-ch="m8c11"><span>11</span>Broadcast Messages<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-simple-game-logic.html" data-ch="m8c12"><span>12</span>Simple Game Logic<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-animation-projects.html" data-ch="m8c13"><span>13</span>Animation Projects<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-build-your-own-game.html" data-ch="m8c14"><span>14</span>Build Your Own Game<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
+    <button class="btn btn-tonal btn-sm ch-done" type="button" data-mark="m8c2"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
+  </aside>
+  <article class="ch-body" data-chapter="m8c2">
+<section class="ch-sec" id="definition" data-n="01">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Definition</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch-interface')">Scratch Interface</span> is the visual workspace where Scratch programs are created and run. It consists of four main areas: the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> (where projects run), the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('blocks-palette')">Blocks Palette</span> (containing all programming blocks organized by category), the Scripts Area (where blocks are assembled into programs), and the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite-list')">Sprite List</span> (showing all characters in the project). Key concepts include <span class="vocab cursor-pointer" onclick="scrollToVocabulary('script-area')">Script Area</span>, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('coordinate-grid')">Coordinate Grid</span>, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('hat-block')">Hat Block</span>.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">Each area of the interface serves a specific purpose. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> displays the visual output and uses an x/y coordinate system with (0,0) at the center. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('blocks-palette')">Blocks Palette</span> organizes over 100 block types into color-coded categories: Motion (dark blue), Looks (purple), Sound (pink), Events (yellow), Control (orange), Sensing (light blue), Operators (green), Variables (orange-red), and My Blocks (dark red). The Scripts Area is where you drag blocks to build programs that control your sprites.</p>
+          </div>
+        </section>
+<section class="ch-sec" id="real-life-example" data-n="02">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Real-Life Example</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">Think of the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch-interface')">Scratch Interface</span> like a chef's kitchen. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> is the serving plate where the final dish is presented. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('blocks-palette')">Blocks Palette</span> is the pantry with all ingredients organized by type (vegetables, spices, tools). The Scripts Area is the counter where you combine ingredients following a recipe. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite-list')">Sprite List</span> is like the menu board showing all the dishes you are preparing. Just as a well-organized kitchen helps a chef cook efficiently, the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch-interface')">Scratch Interface</span> helps programmers create efficiently.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In practice, a teacher in a classroom might project the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch-interface')">Scratch Interface</span> on a screen while students follow along on their own computers. The teacher clicks through each area — 'This is where our cat sprite lives' (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite-list')">Sprite List</span>), 'This is where we find movement blocks' (Palette), 'We snap blocks here to make the cat dance' (Scripts Area), 'And this is where we watch the cat dance' (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span>). Students learn the layout by using it, not by memorizing it.</p>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram" data-n="03">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
+            <a href="diagrams/diagram-02-the-scratch-interfac/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>The Scratch Interface</strong>. It shows the full Scratch interface with labeled panels: blocks palette, scripts area, stage, sprite pane, and toolbar.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>hover over each panel to see its function; click category tabs to explore different block types; resize panels by dragging</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>the Scratch interface is organized into clear zones — each panel serves a specific purpose in building your project</span>
+            </li>
+            </ul>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="introduction" data-n="04">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">When you first open Scratch, you might feel a little overwhelmed by all the panels, buttons, and menus. Take a deep breath — everything has its place, and you will learn it quickly. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch-interface')">Scratch Interface</span> is carefully designed to make programming as intuitive as possible. Once you understand the layout, you will be able to focus on creating instead of searching for tools.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">The Scratch editor has four main areas: the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> (top right), where you see your project run; the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite-list')">Sprite List</span> (bottom right), showing all characters in your project; the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('blocks-palette')">Blocks Palette</span> (middle left), containing all available programming blocks; and the Scripts Area (middle), where you drag blocks to build programs. Each area has a specific purpose and works together with the others.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will take a guided tour of the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch-interface')">Scratch Interface</span>. You will learn what each section does, how to navigate between them, and how to customize your workspace. By the end, you will feel comfortable finding your way around and ready to start snapping blocks together.</p>
+          </div>
+        </section>
+<section class="ch-sec" id="how-it-works" data-n="05">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> is where your project comes to life. It is a rectangle, typically 480 pixels wide and 360 pixels tall, with a coordinate system. The center of the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> is at coordinates (0, 0). The x-axis runs left (-240) to right (240), and the y-axis runs bottom (-180) to top (180). Every sprite on the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> has an x and y position that determines where it appears.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('blocks-palette')">Blocks Palette</span> is organized into nine color-coded categories: Motion (dark blue), Looks (purple), Sound (pink), Events (yellow), Control (orange), Sensing (light blue), Operators (green), Variables (orange-red), and My Blocks (dark red). Each category contains blocks related to that type of function. Clicking a category name shows its blocks in the palette. The color coding helps you quickly find the block you need.</p>
+
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+              <p class="text-sm font-semibold text-brand-200 mb-3">Household Object Analogy</p>
+              <p class="text-sm text-theme-muted">Think of the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch-interface')">Scratch Interface</span> like a painter's studio. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> is the canvas where your artwork appears. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('blocks-palette')">Blocks Palette</span> is like your paint palette, with different colors for different types of paint (motion, looks, sound, etc.). The Scripts Area is like your workspace where you mix and apply paint to create effects. And the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite-list')">Sprite List</span> is like a gallery of all your characters, each waiting for your instructions.</p>
+            </div>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Deeper Dive</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">The coordinate system in Scratch uses a Cartesian plane, just like in mathematics. The center is (0, 0). Moving right increases x, moving left decreases x. Moving up increases y, moving down decreases y. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> is 480 pixels wide (x from -240 to 240) and 360 pixels tall (y from -180 to 180). You can see a sprite's current position in the sprite info panel below the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span>.</p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">The Menu Bar at the top of the editor contains important options: File (new, save, load), Edit (restore, undo), Tutorials (built-in guided lessons), and the Project Name (click to rename). There is also a Share button (when you are online) that publishes your project to the Scratch website. The menu bar also shows your username and has controls for language and account settings.</p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">The Toolbar below the menu bar has the Green Flag (start your project), Stop Sign (stop all scripts), and controls for presentation mode (full screen). There are also buttons to duplicate, delete, and grow/shrink sprites. The Undo and Redo buttons are lifesavers when you accidentally delete something important.</p>
+
+            <div class="mt-5 p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+              <p class="text-sm font-semibold text-brand-200 mb-2">Key Insight</p>
+              <p class="text-sm text-theme-muted">The default <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> size of 480x360 pixels was chosen because it divides evenly into many common screen sizes and provides a good balance between detail and performance. This resolution has been consistent across all versions of Scratch since 2007.</p>
+            </div>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Advanced</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">The Scratch editor supports multiple tabs in the Scripts Area. When you select a sprite, its scripts appear. When you select the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span>, you can add <span class="vocab cursor-pointer" onclick="scrollToVocabulary('backdrop')">Backdrop</span> scripts (code that runs for the background). Each sprite and the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> have their own separate set of scripts, which is how Scratch implements parallel programming — multiple scripts running at the same time.</p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('costume')">Costume</span> tab (next to the Scripts tab) lets you edit the visual appearance of a sprite. You can draw your own <span class="vocab cursor-pointer" onclick="scrollToVocabulary('costume')">Costume</span> using the built-in vector or bitmap editors. Vector graphics scale without losing quality, while bitmap graphics can create more detailed textures. The Sounds tab lets you record or import sounds, and use the sound editor to trim, fade, and apply effects.</p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Scratch supports keyboard shortcuts that speed up common tasks. Ctrl+Z (undo), Ctrl+Shift+Z (redo), Ctrl+C/Ctrl+V (copy/paste blocks), and Ctrl+D (duplicate sprite or block). Right-clicking a block or script shows a context menu with options like duplicate, delete, add comment, and (for boolean blocks) the ability to see the block's output value.</p>
+          </div>
+        </section>
+<section class="ch-sec" id="vocabulary" data-n="06">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Vocabulary Table</h2>
+            <div class="mt-4 overflow-x-auto">
+              <table class="vocab-table w-full text-sm">
+                <thead>
+                  <tr>
+                    <th class="text-theme">Term</th>
+                    <th class="text-theme">Definition</th>
+                  </tr>
+                </thead>
+                <tbody class="text-theme-muted">
+                  <tr id="vocab-scratch-interface"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch-interface')">Scratch Interface</span></td><td>The visual coding workspace with Blocks Palette, Script Area, Stage, and Sprite List panels.</td></tr>
+                  <tr id="vocab-blocks-palette"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('blocks-palette')">Blocks Palette</span></td><td>The left panel listing all available blocks grouped by color-coded categories.</td></tr>
+                  <tr id="vocab-script-area"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('script-area')">Script Area</span></td><td>The central workspace where blocks are snapped together to form scripts for the selected sprite.</td></tr>
+                  <tr id="vocab-stage"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span></td><td>The top-right display area where projects run on a 480x360 coordinate grid.</td></tr>
+                  <tr id="vocab-sprite-list"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('sprite-list')">Sprite List</span></td><td>The bottom-right panel showing all sprites in the project for selection and programming.</td></tr>
+                  <tr id="vocab-backdrop"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('backdrop')">Backdrop</span></td><td>The background image or color of the stage, changeable through the Backdrop pane.</td></tr>
+                  <tr id="vocab-coordinate-grid"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('coordinate-grid')">Coordinate Grid</span></td><td>The X (horizontal) and Y (vertical) axes that define sprite positions on the stage.</td></tr>
+                  <tr id="vocab-hat-block"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('hat-block')">Hat Block</span></td><td>A block with a rounded top that registers events (like Green Flag click) to start scripts.</td></tr>
+                  <tr id="vocab-costume"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('costume')">Costume</span></td><td>One of multiple visual appearances a sprite can switch between to create animation.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="fun-facts" data-n="07">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Fun Facts</h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <p class="text-sm text-theme-muted">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('scratch-interface')">Scratch Interface</span> has remained remarkably consistent across all three major versions (1.0, 2.0, 3.0). The basic layout has not changed since 2007, so tutorials from any version still feel familiar.</p>
+            </div>
+            <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <p class="text-sm text-theme-muted">The green flag as the 'start' button was chosen because it is universally recognized as a signal to begin — inspired by racing flags and traffic lights.</p>
+            </div>
+            <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <p class="text-sm text-theme-muted">Scratch 3.0 was rebuilt from the ground up using JavaScript and HTML5, replacing the Flash-based Scratch 2.0. This took the MIT team over two years of development.</p>
+            </div>
+            <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <p class="text-sm text-theme-muted">The Scratch editor has a hidden 'turbo mode' that runs scripts at maximum speed (30x faster than normal). You can enable it by holding Shift while clicking the green flag.</p>
+            </div>
+            <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <p class="text-sm text-theme-muted">Every block in Scratch has a unique shape that tells you how it can be used. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('hat-block')">Hat Block</span> (rounded top) start scripts, stack blocks (notch top, bump bottom) go in the middle, reporter blocks (rounded) report values, and boolean blocks (pointed) report true/false.</p>
+            </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="misconceptions" data-n="08">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Common Misconceptions</h2>
+            <div class="mt-4 space-y-4">
+            <div class="misconception-card corrected p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <p class="text-sm font-semibold text-red-400 mb-2">Misconception: The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> coordinates are the same as a computer screen.</p>
+              <p class="text-sm text-theme-muted"><span class="text-green-400 font-semibold">Truth:</span> Scratch coordinates are relative to the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> center, not the screen. A sprite at (0,0) is in the center of the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('stage')">Stage</span> regardless of where the Scratch window is on your screen.</p>
+            </div>
+            <div class="misconception-card corrected p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <p class="text-sm font-semibold text-red-400 mb-2">Misconception: You must memorize where every block is.</p>
+              <p class="text-sm text-theme-muted"><span class="text-green-400 font-semibold">Truth:</span> You will naturally learn where blocks are as you use them. The color coding helps: Motion is dark blue, Looks is purple, Sound is pink, etc. You can also search for blocks by name.</p>
+            </div>
+            <div class="misconception-card corrected p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <p class="text-sm font-semibold text-red-400 mb-2">Misconception: The Scratch editor only works online.</p>
+              <p class="text-sm text-theme-muted"><span class="text-green-400 font-semibold">Truth:</span> Scratch 3.0 has an offline editor that you can download from the Scratch website. It works on Windows, macOS, and ChromeOS without an internet connection.</p>
+            </div>
+            <div class="misconception-card corrected p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+              <p class="text-sm font-semibold text-red-400 mb-2">Misconception: You can only have one script per sprite.</p>
+              <p class="text-sm text-theme-muted"><span class="text-green-400 font-semibold">Truth:</span> A sprite can have hundreds of scripts running simultaneously. Each script starts with a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('hat-block')">Hat Block</span> (like 'when green flag clicked') and runs independently of other scripts on the same sprite.</p>
+            </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="knowledge-check" data-n="09">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
+            <div class="mt-6 space-y-6">
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">1. What is the main role of the Scratch Interface?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> To save system data on disks</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> To orchestrate behaviors and controls visually</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> To connect internet cables</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> To generate HTML web tags</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> To orchestrate behaviors and controls visually</p>
+              </div>
+<div class="kb-check">
+                <p class="text-sm font-semibold text-theme">2. Which block shape starts a script stack in Scratch?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> Flat block</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('hat-block')">Hat block</span> (curved top)</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> Diamond block</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> Oval block</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> Hat block (curved top)</p>
+              </div>
+<div class="kb-check">
+                <p class="text-sm font-semibold text-theme">3. What is the maximum X coordinate limit on the stage?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> 180</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> 240</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> 360</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> 480</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> 240</p>
+              </div>
+            </div>
+            <div class="mt-6 text-center">
+              <button type="button" id="reveal-answers-btn" class="btn-primary magnetic-btn text-sm py-3 px-6">Show Answers</button>
+            </div>
+            <script>
+              (function() {
+                var btn = document.getElementById('reveal-answers-btn');
+                if (btn) {
+                  btn.addEventListener('click', function() {
+                    var answers = document.querySelectorAll('.kb-answer');
+                    var hidden = false;
+                    answers.forEach(function(a) { if (!a.classList.contains('revealed')) hidden = true; });
+                    answers.forEach(function(a) { a.classList.toggle('revealed', hidden); });
+                    btn.textContent = hidden ? 'Hide Answers' : 'Show Answers';
+                  });
+                }
+              })();
+            </script>
+          </div>
+        </section>
+<nav class="pager" aria-label="Chapter navigation">
+    <a class="pg pg-prev" href="chapter-1-introduction-to-scratch.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><i>Previous</i><b>Introduction to Scratch</b></span></a>
+    <a class="pg pg-next" href="chapter-3-sprites-and-stage.html" data-complete="m8c2"><span><i>Next</i><b>Sprites and Stage</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  </article>
+</div>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="foot-top">
+      <a class="foot-word" href="../../../../index.html"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span>Consica Labs</a>
+      <a class="btn btn-foot" href="mailto:info@consicalabs.com"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>info@consicalabs.com</a>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Products</h4><a href="../../../../products/academy.html">Consica Academy</a><a href="../../../../products/ai-systems.html">AI Systems</a><a href="../../../../products/lms.html">LMS Platforms</a><a href="../../../../products/school-systems.html">School Systems</a><a href="../../../../products/saas-tools.html">SaaS Tools</a><a href="../../../../products/enterprise.html">Enterprise Software</a></div>
+      <div><h4>Academy</h4><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><a href="../../../../products/courses/builder-pack.html">Builder Pack</a><a href="../../../../tools/index.html">Tools</a><a href="../../../../services.html">Services</a></div>
+      <div><h4>Company</h4><a href="../../../../about.html">About</a><a href="../../../../team.html">Team</a><a href="../../../../lab.html">Innovation Lab</a><a href="../../../../careers.html">Careers</a><a href="../../../../contact.html">Contact</a></div>
+      <div><h4>Legal</h4><a href="../../../../terms-and-conditions.html">Terms and Conditions</a><a href="../../../../privacy.html">Privacy</a></div>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 Consica Labs</span><span>Shivasatakshi, Nepal</span></div>
+  </div>
+</footer>
+<script src="../../../../shared/lab/js/lab.js" defer></script>
+<script src="../../../../shared/lab/js/course.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8ff">
+<title>The Boot Process | How Computers Work | Consica Academy</title>
+<meta name="description" content="What happens from the moment you press the power button">
+<link rel="canonical" href="https://consicalabs.com/products/courses/lessons/module2/chapter-12-the-boot-process.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module2/chapter-12-the-boot-process.html"><meta property="og:title" content="The Boot Process | How Computers Work | Consica Academy"><meta property="og:description" content="What happens from the moment you press the power button"><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../../assets/icons/favicon.svg" type="image/svg+xml" id="fav">
+<link rel="icon" href="../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('consica-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme',t);r.classList.add(t,'js');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0b1017':'#f5f8ff'})()</script>
+<link rel="stylesheet" href="../../../../shared/lab/css/tokens.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/shapes.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/base.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/components.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/utilities.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/legacy.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/course.css">
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl-mark" viewBox="86 70 1395 1428"><path fill="currentColor" fill-rule="evenodd" d="M868 73.3A714 714 0 1 0 800 1498H1481V1193H800A409 409 0 1 1 868 380.7Z M868 587.4V657A479 479 0 0 0 953 926A208 208 0 1 1 868 587.4Z M931 73H1218V657A129 127 0 0 0 1347 784H1481V1071H1347A416 414 0 0 1 931 657Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="brand" href="../../../../index.html" aria-label="Consica Labs home"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span><span class="brand-name">Consica Labs</span></a>
+    <nav class="bar-nav" aria-label="Primary">
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-products">Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <a class="bar-link is-on" href="../../../../products/academy.html" aria-current="page">Academy</a>
+      <a class="bar-link" href="../../../../services.html">Services</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-company">Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+    </nav>
+    <div class="bar-end">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn btn-sm bar-cta" href="../../../../contact.html">Contact us</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <i class="bar-prog" aria-hidden="true"></i>
+  <div class="mega" id="mm-products" hidden>
+    <div class="mega-in">
+      <div class="mm-grid"><a class="mm-row" href="../../../../products/academy.html">
+        <span class="ico shp shp-cookie t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+        <span class="mm-text"><b>Consica Academy</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/ai-systems.html">
+        <span class="ico shp shp-flower t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+        <span class="mm-text"><b>AI Systems</b><i>Intelligence</i></span></a><a class="mm-row" href="../../../../products/lms.html">
+        <span class="ico shp shp-sunny t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg></span>
+        <span class="mm-text"><b>LMS Platforms</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/school-systems.html">
+        <span class="ico shp shp-clover t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg></span>
+        <span class="mm-text"><b>School Systems</b><i>Education</i></span></a><a class="mm-row" href="../../../../products/saas-tools.html">
+        <span class="ico shp shp-burst t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>
+        <span class="mm-text"><b>SaaS Tools</b><i>SaaS</i></span></a><a class="mm-row" href="../../../../products/enterprise.html">
+        <span class="ico shp shp-pebble t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg></span>
+        <span class="mm-text"><b>Enterprise Software</b><i>Enterprise</i></span></a></div>
+      <aside class="mm-feature">
+        <h3>Consica Academy</h3>
+        <div class="mm-chips">
+          <a class="chip" href="../../../../products/courses/explorer-pack.html">Explorer Pack</a>
+          <a class="chip" href="../../../../products/courses/builder-pack.html">Builder Pack</a>
+          <a class="chip" href="../../../../tools/index.html">Tools</a>
+        </div>
+        <a class="btn btn-sm mm-all" href="../../../../products/index.html">All products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </aside>
+    </div>
+  </div>
+  <div class="mega mega-sm" id="mm-company" hidden>
+    <div class="mega-in"><div class="mm-grid mm-grid-sm"><a class="mm-row" href="../../../../about.html">
+        <span class="ico shp shp-sunny t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <span class="mm-text"><b>About</b></span></a><a class="mm-row" href="../../../../team.html">
+        <span class="ico shp shp-clover t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span>
+        <span class="mm-text"><b>Team</b></span></a><a class="mm-row" href="../../../../lab.html">
+        <span class="ico shp shp-burst t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+        <span class="mm-text"><b>Innovation Lab</b></span></a><a class="mm-row" href="../../../../careers.html">
+        <span class="ico shp shp-pebble t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span>
+        <span class="mm-text"><b>Careers</b></span></a><a class="mm-row" href="../../../../contact.html">
+        <span class="ico shp shp-cookie t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></span>
+        <span class="mm-text"><b>Contact</b></span></a></div></div>
+  </div>
+</header>
+<div class="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-body">
+    <details class="sh-group"><summary>Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../products/academy.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>Consica Academy</span></a><a class="sh-link" href="../../../../products/ai-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>AI Systems</span></a><a class="sh-link" href="../../../../products/lms.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg><span>LMS Platforms</span></a><a class="sh-link" href="../../../../products/school-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg><span>School Systems</span></a><a class="sh-link" href="../../../../products/saas-tools.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>SaaS Tools</span></a><a class="sh-link" href="../../../../products/enterprise.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg><span>Enterprise Software</span></a><a class="sh-link" href="../../../../products/index.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>All products</span></a></div>
+    </details>
+    <a class="sh-top" href="../../../../products/academy.html">Academy</a>
+    <a class="sh-top" href="../../../../services.html">Services</a>
+    <details class="sh-group"><summary>Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../about.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>About</span></a><a class="sh-link" href="../../../../team.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Team</span></a><a class="sh-link" href="../../../../lab.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg><span>Innovation Lab</span></a><a class="sh-link" href="../../../../careers.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span>Careers</span></a><a class="sh-link" href="../../../../contact.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><span>Contact</span></a></div>
+    </details>
+  </div>
+  <div class="sheet-foot"><a class="btn sf-cta" href="../../../../contact.html">Contact us <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button><button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button></div></div></div>
+<main id="main" class="lesson reader">
+<header class="chero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../products/academy.html">Academy</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="how-computers-work.html">Module 02</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span aria-current="page">Chapter 12</span></nav>
+  <div class="chero-card tn-sky">
+    <div class="chero-text">
+      <span class="chip">Chapter 12 of 14</span>
+      <h1 class="display">The Boot Process</h1>
+      <p class="lede">What happens from the moment you press the power button</p>
+      <div class="btn-pair"><a class="btn" href="diagrams/diagram-12-boot/index.html">Open diagram <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-tonal" href="#knowledge-check">Take the quiz</a></div>
+    </div>
+    <div class="stats stats-in"><div class="stat"><b>6</b><span>Sections</span></div><div class="stat"><b>10</b><span>Terms</span></div><div class="stat"><b>0</b><span>Questions</span></div></div>
+  </div>
+</div></header>
+<div class="wrap ch-grid">
+  <aside class="ch-aside" aria-label="Chapter tools">
+    <details class="ch-box" open><summary>On this page <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc"><li><a href="#introduction" data-spy="introduction"><span>01</span>Introduction: The Journey from Off to On</a></li><li><a href="#how-it-works" data-spy="how-it-works"><span>02</span>How It Works</a></li><li><a href="#vocabulary" data-spy="vocabulary"><span>03</span>Vocabulary Table</a></li><li><a href="#fun-facts" data-spy="fun-facts"><span>04</span>Fun Facts About the Boot Process</a></li><li><a href="#interactive-diagram" data-spy="interactive-diagram"><span>05</span>Interactive Diagram</a></li><li><a href="#knowledge-check" data-spy="knowledge-check"><span>06</span>Knowledge Check</a></li></ol></details>
+    <details class="ch-box ch-box-mod"><summary>Module 02 <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc toc-ch"><li><a href="chapter-1-what-is-a-computer.html" data-ch="m2c1"><span>01</span>What Is a Computer?<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-input-devices.html" data-ch="m2c2"><span>02</span>Input Devices<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-processing-and-cpu.html" data-ch="m2c3"><span>03</span>Processing &amp; the CPU<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-output-devices.html" data-ch="m2c4"><span>04</span>Output Devices<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-memory-ram.html" data-ch="m2c5"><span>05</span>Memory (RAM)<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-storage-hdd-ssd.html" data-ch="m2c6"><span>06</span>Storage (HDD &amp; SSD)<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-binary-and-data.html" data-ch="m2c7"><span>07</span>Binary &amp; Data<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-logic-gates.html" data-ch="m2c8"><span>08</span>Logic Gates<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-software-and-os.html" data-ch="m2c9"><span>09</span>Software &amp; OS<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-how-computers-communicate.html" data-ch="m2c10"><span>10</span>How Computers Communicate<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-files-and-folders.html" data-ch="m2c11"><span>11</span>Files &amp; Folders<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-the-boot-process.html" aria-current="page" data-ch="m2c12"><span>12</span>The Boot Process<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-computer-health.html" data-ch="m2c13"><span>13</span>Computer Health &amp; Maintenance<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-future-of-computing.html" data-ch="m2c14"><span>14</span>Future of Computing<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
+    <button class="btn btn-tonal btn-sm ch-done" type="button" data-mark="m2c12"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
+  </aside>
+  <article class="ch-body" data-chapter="m2c12">
+<section class="ch-sec" id="introduction" data-n="01">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction: The Journey from Off to On</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Press the power button. Your screen lights up. A logo appears. Seconds later, you see your desktop. It feels simple — but in those few seconds, your computer performs a carefully choreographed sequence of hundreds of tiny operations.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              This sequence is called the <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('boot-process')">boot process</span></strong> (short for "bootstrap," from the old phrase "pulling yourself up by your bootstraps"). When a computer is off, its memory is empty — it has no instructions to run. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('boot-process')">boot process</span> is how the computer wakes up, checks itself, finds the operating system, and hands over control so you can start working.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              In this chapter, we will walk through every stage of the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('boot-process')">boot process</span>: from power-on, through the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bios')">BIOS</span>/<span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span> firmware, the Power-On Self Test (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('post')">POST</span>), the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span>, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('kernel')">kernel</span> loading, and finally the operating system initialization. Understanding the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('boot-process')">boot process</span> helps you troubleshoot startup problems and appreciate the engineering behind every modern computer.
+            </p>
+          </div>
+        </section>
+<section class="ch-sec" id="how-it-works" data-n="02">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
+
+            <div class="mt-6">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 uppercase tracking-wide">Level 1 &mdash; Simple</span>
+              <h3 class="text-xl font-display font-bold mt-3">Deeper Dive</h3>
+              <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                Imagine you wake up in the morning. First, you open your eyes (power on). Then you check that your arms and legs work (self-test). Next, you remember who you are and where you are (find the operating system). Finally, you get out of bed and start your day (the OS is ready for you to use).
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                Your computer does the same thing. When you press the power button, electricity flows to the motherboard. A tiny chip called the <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('bios')">BIOS</span></strong> (or <span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span>) wakes up first. It checks that all the basic parts are working — the CPU, the memory, the keyboard, the display. If something is broken, the computer beeps to tell you there is a problem.
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                If everything looks good, the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bios')">BIOS</span> looks for the operating system on your hard drive or SSD. It finds a small program called the <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span></strong>, which then loads the operating system into memory. Once the OS is running, you see your login screen — your computer is ready to go!
+              </p>
+            </div>
+
+            <div class="mt-8">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 uppercase tracking-wide">Level 2 &mdash; Teen</span>
+              <h3 class="text-xl font-display font-bold mt-3">The Stages of Booting a Computer</h3>
+              <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('boot-process')">boot process</span> can be broken down into five major stages:
+              </p>
+              <div class="mt-4 space-y-4 text-sm text-theme-muted">
+                <div class="glass-panel p-4">
+                  <h4 class="font-display font-semibold text-brand-200">1. Power-On</h4>
+                  <p class="mt-1">The power supply sends a signal to the motherboard. The CPU resets and begins executing the first instruction stored in the firmware (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('bios')">BIOS</span> or <span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span>) at a fixed memory address.</p>
+                </div>
+                <div class="glass-panel p-4">
+                  <h4 class="font-display font-semibold text-brand-200">2. POST (Power-On Self Test)</h4>
+                  <p class="mt-1">The firmware checks essential hardware: CPU registers, RAM integrity, peripheral controllers, and storage interfaces. If critical hardware fails, the system halts and may emit beep codes to indicate the fault.</p>
+                </div>
+                <div class="glass-panel p-4">
+                  <h4 class="font-display font-semibold text-brand-200">3. Boot Device Selection</h4>
+                  <p class="mt-1">The firmware reads the configured boot order (e.g., USB first, then SSD, then network). It scans each device's master boot record (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('mbr')">MBR</span>) or <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpt')">GPT</span> partition table for a valid <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span>.</p>
+                </div>
+                <div class="glass-panel p-4">
+                  <h4 class="font-display font-semibold text-brand-200">4. Bootloader Execution</h4>
+                  <p class="mt-1">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span> (e.g., GRUB for Linux, Windows Boot Manager) loads into memory. It presents a menu if multiple OSes are installed, then loads the OS <span class="vocab cursor-pointer" onclick="scrollToVocabulary('kernel')">kernel</span> and initial RAM disk into memory.</p>
+                </div>
+                <div class="glass-panel p-4">
+                  <h4 class="font-display font-semibold text-brand-200">5. Kernel and OS Initialization</h4>
+                  <p class="mt-1">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('kernel')">kernel</span> decompresses itself, initializes core subsystems (memory management, process scheduler, drivers), mounts the root file system, and starts the <code class="text-brand-300 font-mono text-xs">init</code> or <code class="text-brand-300 font-mono text-xs">systemd</code> process, which launches all system services and the graphical user interface.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 uppercase tracking-wide">Level 3 &mdash; Adult</span>
+              <h3 class="text-xl font-display font-bold mt-3">Firmware Deep Dive: BIOS vs. UEFI</h3>
+              <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('bios')">BIOS</span> (Basic Input/Output System)</strong> is the traditional firmware interface dating back to the IBM PC in 1981. It runs in 16-bit real mode, limits boot disks to 2.2 TB, and uses the Master Boot Record (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('mbr')">MBR</span>) partitioning scheme. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bios')">BIOS</span> interacts with hardware through software interrupts (INT 13h for disk I/O) and stores configuration in <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cmos')">CMOS</span> memory backed by a small battery.
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span> (Unified Extensible Firmware Interface)</strong> is the modern replacement. It runs in 32-bit or 64-bit protected mode, supports <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpt')">GPT</span> partition tables (disks up to 9.4 zettabytes), has a graphical interface, and supports mouse input. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span> can load drivers from the firmware itself, and it supports <span class="vocab cursor-pointer" onclick="scrollToVocabulary('secure-boot')">Secure Boot</span> — a feature that cryptographically verifies the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader's</span> signature to prevent rootkits and boot-level malware.
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('boot-process')">Boot Process</span>:</strong> On power-on, the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span> firmware initializes the platform, then scans the EFI System Partition (ESP) for <code class="text-brand-300 font-mono text-xs">.efi</code> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span> files. It executes the one specified in the boot manager configuration (stored in NVRAM). The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span> then loads the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('kernel')">kernel</span>. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span> can even boot directly into an OS without a traditional <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span> by using the <strong class="text-brand-200">EFI stub</strong> built into the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('kernel')">kernel</span> itself.
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                <strong class="text-brand-200">Fast Boot and Hybrid Sleep:</strong> Modern systems use "Fast Startup" (Windows) or "warm boot" techniques that save the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('kernel')">kernel</span> and driver state to a hibernation file on shutdown. On the next power-on, the system restores that state instead of performing a full reinitialization, reducing boot time from 30+ seconds to just a few seconds — at the cost of not fully clearing <span class="vocab cursor-pointer" onclick="scrollToVocabulary('kernel')">kernel</span> memory.
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                <strong class="text-brand-200">Troubleshooting Boot Failures:</strong> Common failure points include: a dead <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cmos')">CMOS</span> battery (loses firmware settings), corrupted <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span> (requires recovery media), failed hard drive (clicking sounds or SMART errors), incompatible <span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span> settings (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('secure-boot')">Secure Boot</span>, CSM/Legacy mode), or bad RAM that causes <span class="vocab cursor-pointer" onclick="scrollToVocabulary('post')">POST</span> to halt. Beep codes from the motherboard speaker are the firmware's way of communicating the fault — a pattern like one long, three short beeps often indicates a graphics card issue.
+              </p>
+            </div>
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Advanced</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              At a deeper level, the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('boot-process')">boot process</span> involves rules and patterns that engineers use worldwide. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('boot-process')">Boot Process</span> follows standards so different brands and devices can still work together. That is why your phone, school laptop, and game console can all connect to the same network or use the same apps.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bios')">BIOS</span> does not happen in a straight line. Systems often use backup paths, error checking, and retries so information arrives correctly. When something fails, smart <span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span> design helps the system recover instead of shutting down completely.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Scientists and engineers keep improving these systems every year — making them faster, safer, and more energy-efficient. The ideas you learn in this chapter are the same building blocks used in real data centers, robots, apps, and websites around the world.
+            </p></div>
+        </section>
+<section class="ch-sec" id="vocabulary" data-n="03">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Vocabulary Table</h2>
+            <div class="mt-4 overflow-x-auto">
+              <table class="vocab-table w-full text-sm">
+                <thead>
+                  <tr>
+                    <th class="text-theme">Term</th>
+                    <th class="text-theme">Definition</th>
+                  </tr>
+                </thead>
+                <tbody class="text-theme-muted">
+                  <tr id="vocab-boot-process"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('boot-process')">Boot Process</span></td><td>The sequence of events that starts when a computer is powered on and ends when the OS is ready.</td></tr>
+                  <tr id="vocab-bios"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('bios')">BIOS</span></td><td>Basic Input/Output System — the legacy firmware that initializes hardware and boots the OS.</td></tr>
+                  <tr id="vocab-uefi"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span></td><td>Unified Extensible Firmware Interface — the modern replacement for <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bios')">BIOS</span> with more features.</td></tr>
+                  <tr id="vocab-post"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('post')">POST</span></td><td>Power-On Self Test — a diagnostic check of essential hardware during boot.</td></tr>
+                  <tr id="vocab-bootloader"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">Bootloader</span></td><td>A small program that loads the operating system <span class="vocab cursor-pointer" onclick="scrollToVocabulary('kernel')">kernel</span> into memory.</td></tr>
+                  <tr id="vocab-kernel"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('kernel')">Kernel</span></td><td>The core component of an OS that manages hardware, processes, and system resources.</td></tr>
+                  <tr id="vocab-mbr"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('mbr')">MBR</span></td><td>Master Boot Record — the first 512 bytes of a disk containing the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span> and partition table (legacy).</td></tr>
+                  <tr id="vocab-gpt"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpt')">GPT</span></td><td>GUID Partition Table — a modern partitioning scheme that supports large disks and redundant headers.</td></tr>
+                  <tr id="vocab-secure-boot"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('secure-boot')">Secure Boot</span></td><td>A <span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span> feature that verifies the cryptographic signature of the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span> before execution.</td></tr>
+                  <tr id="vocab-cmos"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('cmos')">CMOS</span></td><td>Complementary Metal-Oxide-Semiconductor — a small memory chip that stores <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bios')">BIOS</span>/<span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span> settings.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="fun-facts" data-n="04">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Fun Facts About the Boot Process</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <div class="glass-panel p-4">
+                <p class="text-lg font-display font-bold text-brand-200">The term "boot" comes from "bootstrap"</p>
+                <p class="text-sm text-theme-muted mt-1">The phrase "pulling yourself up by your bootstraps" describes the paradox of a computer loading itself from an empty state — it has to start itself up with no help.</p>
+              </div>
+              <div class="glass-panel p-4">
+                <p class="text-lg font-display font-bold text-brand-200">The first PC booted in 30 seconds</p>
+                <p class="text-sm text-theme-muted mt-1">The IBM PC 5150 (1981) took about 30 seconds to boot from its floppy disk drive. Modern NVMe SSDs can boot Windows in under 5 seconds.</p>
+              </div>
+              <div class="glass-panel p-4">
+                <p class="text-lg font-display font-bold text-brand-200">Beep codes are diagnostic tools</p>
+                <p class="text-sm text-theme-muted mt-1">Motherboard speakers use beep patterns to diagnose hardware problems. One short beep usually means "all OK." Continuous beeping often means a RAM or power supply issue.</p>
+              </div>
+              <div class="glass-panel p-4">
+                <p class="text-lg font-display font-bold text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('secure-boot')">Secure Boot</span> stops rootkits</p>
+                <p class="text-sm text-theme-muted mt-1"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('secure-boot')">Secure Boot</span>, introduced with <span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span>, prevents malware from loading before the OS by checking that every boot component has a valid digital signature.</p>
+              </div>
+              <div class="glass-panel p-4">
+                <p class="text-lg font-display font-bold text-brand-200">Dual-boot is a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span> trick</p>
+                <p class="text-sm text-theme-muted mt-1">When you dual-boot Windows and Linux, the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span> (like GRUB) presents a menu. It can chain-load one OS or load another directly depending on your choice.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram" data-n="05">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
+            <a href="diagrams/diagram-12-boot/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>The Boot Process</strong>. It shows the sequence of events when a computer starts up — from power button to desktop.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>click the power button to start; watch each boot stage complete (BIOS → hardware check → OS load); see status indicators</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>booting is a carefully ordered sequence where the computer checks hardware, loads the BIOS, and then starts the operating system</span>
+            </li>
+            </ul>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="knowledge-check" data-n="06">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
+            <p class="mt-2 text-sm text-theme-muted">Test your understanding of the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('boot-process')">boot process</span>.</p>
+
+            <div class="mt-6 space-y-6">
+              <div class="glass-panel p-4">
+                <p class="font-display font-semibold text-brand-200 text-sm">1. What does <span class="vocab cursor-pointer" onclick="scrollToVocabulary('post')">POST</span> stand for?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span>Pre-Operating System Test</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span>Power-On Self Test</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span>Primary Output System Test</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span>Processor Override Startup Test</span></label>
+                </div>
+                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1">Power-On Self Test.</p></details>
+              </div>
+
+              <div class="glass-panel p-4">
+                <p class="font-display font-semibold text-brand-200 text-sm">2. Which is a key advantage of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('uefi')">UEFI</span> over legacy <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bios')">BIOS</span>?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span>It runs in 16-bit mode</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span>It supports disks larger than 2.2 TB</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span>It uses <span class="vocab cursor-pointer" onclick="scrollToVocabulary('mbr')">MBR</span> partitioning</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span>It cannot use <span class="vocab cursor-pointer" onclick="scrollToVocabulary('secure-boot')">Secure Boot</span></span></label>
+                </div>
+                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1">It supports disks larger than 2.2 TB (and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpt')">GPT</span> partitions).</p></details>
+              </div>
+
+              <div class="glass-panel p-4">
+                <p class="font-display font-semibold text-brand-200 text-sm">3. What is the main purpose of the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bootloader')">bootloader</span>?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> <span>To run the Power-On Self Test</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> <span>To load the operating system <span class="vocab cursor-pointer" onclick="scrollToVocabulary('kernel')">kernel</span> into memory</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> <span>To manage user accounts and passwords</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> <span>To provide the graphical user interface</span></label>
+                </div>
+                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1">To load the operating system <span class="vocab cursor-pointer" onclick="scrollToVocabulary('kernel')">kernel</span> into memory.</p></details>
+              </div>
+            </div>
+          </div>
+        </section>
+<nav class="pager" aria-label="Chapter navigation">
+    <a class="pg pg-prev" href="chapter-11-files-and-folders.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><i>Previous</i><b>Files &amp; Folders</b></span></a>
+    <a class="pg pg-next" href="chapter-13-computer-health.html" data-complete="m2c12"><span><i>Next</i><b>Computer Health &amp; Maintenance</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  </article>
+</div>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="foot-top">
+      <a class="foot-word" href="../../../../index.html"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span>Consica Labs</a>
+      <a class="btn btn-foot" href="mailto:info@consicalabs.com"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>info@consicalabs.com</a>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Products</h4><a href="../../../../products/academy.html">Consica Academy</a><a href="../../../../products/ai-systems.html">AI Systems</a><a href="../../../../products/lms.html">LMS Platforms</a><a href="../../../../products/school-systems.html">School Systems</a><a href="../../../../products/saas-tools.html">SaaS Tools</a><a href="../../../../products/enterprise.html">Enterprise Software</a></div>
+      <div><h4>Academy</h4><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><a href="../../../../products/courses/builder-pack.html">Builder Pack</a><a href="../../../../tools/index.html">Tools</a><a href="../../../../services.html">Services</a></div>
+      <div><h4>Company</h4><a href="../../../../about.html">About</a><a href="../../../../team.html">Team</a><a href="../../../../lab.html">Innovation Lab</a><a href="../../../../careers.html">Careers</a><a href="../../../../contact.html">Contact</a></div>
+      <div><h4>Legal</h4><a href="../../../../terms-and-conditions.html">Terms and Conditions</a><a href="../../../../privacy.html">Privacy</a></div>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 Consica Labs</span><span>Shivasatakshi, Nepal</span></div>
+  </div>
+</footer>
+<script src="../../../../shared/lab/js/lab.js" defer></script>
+<script src="../../../../shared/lab/js/course.js" defer></script>
+</body>
+</html>

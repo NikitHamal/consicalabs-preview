@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8ff">
+<title>Files & Folders | How Computers Work | Consica Academy</title>
+<meta name="description" content="How computers organize data so you can find it again">
+<link rel="canonical" href="https://consicalabs.com/products/courses/lessons/module2/chapter-11-files-and-folders.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module2/chapter-11-files-and-folders.html"><meta property="og:title" content="Files & Folders | How Computers Work | Consica Academy"><meta property="og:description" content="How computers organize data so you can find it again"><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../../assets/icons/favicon.svg" type="image/svg+xml" id="fav">
+<link rel="icon" href="../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('consica-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme',t);r.classList.add(t,'js');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0b1017':'#f5f8ff'})()</script>
+<link rel="stylesheet" href="../../../../shared/lab/css/tokens.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/shapes.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/base.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/components.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/utilities.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/legacy.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/course.css">
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl-mark" viewBox="86 70 1395 1428"><path fill="currentColor" fill-rule="evenodd" d="M868 73.3A714 714 0 1 0 800 1498H1481V1193H800A409 409 0 1 1 868 380.7Z M868 587.4V657A479 479 0 0 0 953 926A208 208 0 1 1 868 587.4Z M931 73H1218V657A129 127 0 0 0 1347 784H1481V1071H1347A416 414 0 0 1 931 657Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="brand" href="../../../../index.html" aria-label="Consica Labs home"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span><span class="brand-name">Consica Labs</span></a>
+    <nav class="bar-nav" aria-label="Primary">
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-products">Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <a class="bar-link is-on" href="../../../../products/academy.html" aria-current="page">Academy</a>
+      <a class="bar-link" href="../../../../services.html">Services</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-company">Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+    </nav>
+    <div class="bar-end">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn btn-sm bar-cta" href="../../../../contact.html">Contact us</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <i class="bar-prog" aria-hidden="true"></i>
+  <div class="mega" id="mm-products" hidden>
+    <div class="mega-in">
+      <div class="mm-grid"><a class="mm-row" href="../../../../products/academy.html">
+        <span class="ico shp shp-cookie t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+        <span class="mm-text"><b>Consica Academy</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/ai-systems.html">
+        <span class="ico shp shp-flower t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+        <span class="mm-text"><b>AI Systems</b><i>Intelligence</i></span></a><a class="mm-row" href="../../../../products/lms.html">
+        <span class="ico shp shp-sunny t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg></span>
+        <span class="mm-text"><b>LMS Platforms</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/school-systems.html">
+        <span class="ico shp shp-clover t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg></span>
+        <span class="mm-text"><b>School Systems</b><i>Education</i></span></a><a class="mm-row" href="../../../../products/saas-tools.html">
+        <span class="ico shp shp-burst t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>
+        <span class="mm-text"><b>SaaS Tools</b><i>SaaS</i></span></a><a class="mm-row" href="../../../../products/enterprise.html">
+        <span class="ico shp shp-pebble t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg></span>
+        <span class="mm-text"><b>Enterprise Software</b><i>Enterprise</i></span></a></div>
+      <aside class="mm-feature">
+        <h3>Consica Academy</h3>
+        <div class="mm-chips">
+          <a class="chip" href="../../../../products/courses/explorer-pack.html">Explorer Pack</a>
+          <a class="chip" href="../../../../products/courses/builder-pack.html">Builder Pack</a>
+          <a class="chip" href="../../../../tools/index.html">Tools</a>
+        </div>
+        <a class="btn btn-sm mm-all" href="../../../../products/index.html">All products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </aside>
+    </div>
+  </div>
+  <div class="mega mega-sm" id="mm-company" hidden>
+    <div class="mega-in"><div class="mm-grid mm-grid-sm"><a class="mm-row" href="../../../../about.html">
+        <span class="ico shp shp-sunny t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <span class="mm-text"><b>About</b></span></a><a class="mm-row" href="../../../../team.html">
+        <span class="ico shp shp-clover t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span>
+        <span class="mm-text"><b>Team</b></span></a><a class="mm-row" href="../../../../lab.html">
+        <span class="ico shp shp-burst t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+        <span class="mm-text"><b>Innovation Lab</b></span></a><a class="mm-row" href="../../../../careers.html">
+        <span class="ico shp shp-pebble t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span>
+        <span class="mm-text"><b>Careers</b></span></a><a class="mm-row" href="../../../../contact.html">
+        <span class="ico shp shp-cookie t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></span>
+        <span class="mm-text"><b>Contact</b></span></a></div></div>
+  </div>
+</header>
+<div class="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-body">
+    <details class="sh-group"><summary>Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../products/academy.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>Consica Academy</span></a><a class="sh-link" href="../../../../products/ai-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>AI Systems</span></a><a class="sh-link" href="../../../../products/lms.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg><span>LMS Platforms</span></a><a class="sh-link" href="../../../../products/school-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg><span>School Systems</span></a><a class="sh-link" href="../../../../products/saas-tools.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>SaaS Tools</span></a><a class="sh-link" href="../../../../products/enterprise.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg><span>Enterprise Software</span></a><a class="sh-link" href="../../../../products/index.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>All products</span></a></div>
+    </details>
+    <a class="sh-top" href="../../../../products/academy.html">Academy</a>
+    <a class="sh-top" href="../../../../services.html">Services</a>
+    <details class="sh-group"><summary>Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../about.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>About</span></a><a class="sh-link" href="../../../../team.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Team</span></a><a class="sh-link" href="../../../../lab.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg><span>Innovation Lab</span></a><a class="sh-link" href="../../../../careers.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span>Careers</span></a><a class="sh-link" href="../../../../contact.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><span>Contact</span></a></div>
+    </details>
+  </div>
+  <div class="sheet-foot"><a class="btn sf-cta" href="../../../../contact.html">Contact us <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button><button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button></div></div></div>
+<main id="main" class="lesson reader">
+<header class="chero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../products/academy.html">Academy</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="how-computers-work.html">Module 02</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span aria-current="page">Chapter 11</span></nav>
+  <div class="chero-card tn-sky">
+    <div class="chero-text">
+      <span class="chip">Chapter 11 of 14</span>
+      <h1 class="display">Files &amp; Folders</h1>
+      <p class="lede">How computers organize data so you can find it again</p>
+      <div class="btn-pair"><a class="btn" href="diagrams/diagram-11-files/index.html">Open diagram <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-tonal" href="#knowledge-check">Take the quiz</a></div>
+    </div>
+    <div class="stats stats-in"><div class="stat"><b>6</b><span>Sections</span></div><div class="stat"><b>10</b><span>Terms</span></div><div class="stat"><b>0</b><span>Questions</span></div></div>
+  </div>
+</div></header>
+<div class="wrap ch-grid">
+  <aside class="ch-aside" aria-label="Chapter tools">
+    <details class="ch-box" open><summary>On this page <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc"><li><a href="#introduction" data-spy="introduction"><span>01</span>Introduction: Why Files and Folders Matter</a></li><li><a href="#how-it-works" data-spy="how-it-works"><span>02</span>How It Works</a></li><li><a href="#vocabulary" data-spy="vocabulary"><span>03</span>Vocabulary Table</a></li><li><a href="#fun-facts" data-spy="fun-facts"><span>04</span>Fun Facts About Files and Folders</a></li><li><a href="#interactive-diagram" data-spy="interactive-diagram"><span>05</span>Interactive Diagram</a></li><li><a href="#knowledge-check" data-spy="knowledge-check"><span>06</span>Knowledge Check</a></li></ol></details>
+    <details class="ch-box ch-box-mod"><summary>Module 02 <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc toc-ch"><li><a href="chapter-1-what-is-a-computer.html" data-ch="m2c1"><span>01</span>What Is a Computer?<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-input-devices.html" data-ch="m2c2"><span>02</span>Input Devices<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-processing-and-cpu.html" data-ch="m2c3"><span>03</span>Processing &amp; the CPU<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-output-devices.html" data-ch="m2c4"><span>04</span>Output Devices<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-memory-ram.html" data-ch="m2c5"><span>05</span>Memory (RAM)<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-storage-hdd-ssd.html" data-ch="m2c6"><span>06</span>Storage (HDD &amp; SSD)<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-binary-and-data.html" data-ch="m2c7"><span>07</span>Binary &amp; Data<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-logic-gates.html" data-ch="m2c8"><span>08</span>Logic Gates<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-software-and-os.html" data-ch="m2c9"><span>09</span>Software &amp; OS<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-how-computers-communicate.html" data-ch="m2c10"><span>10</span>How Computers Communicate<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-files-and-folders.html" aria-current="page" data-ch="m2c11"><span>11</span>Files &amp; Folders<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-the-boot-process.html" data-ch="m2c12"><span>12</span>The Boot Process<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-computer-health.html" data-ch="m2c13"><span>13</span>Computer Health &amp; Maintenance<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-future-of-computing.html" data-ch="m2c14"><span>14</span>Future of Computing<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
+    <button class="btn btn-tonal btn-sm ch-done" type="button" data-mark="m2c11"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
+  </aside>
+  <article class="ch-body" data-chapter="m2c11">
+<section class="ch-sec" id="introduction" data-n="01">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction: Why Files and Folders Matter</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Imagine a library with thousands of books but no shelves, no labels, and no catalogue. Every book is just tossed into a giant pile. Finding a specific book would be nearly impossible. Your computer faces the same problem — except it stores millions of pieces of data, not books.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              That is why computers use <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span></strong> and <strong class="text-brand-200">folders</strong> (also called directories). A <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> is a container that holds a specific piece of information — a document, a photo, a song, a program. A folder is a container that holds <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span> and other folders, creating a tree-like structure that keeps everything organized.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              In this chapter, we will explore how <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span> are named, how folders create hierarchies, what <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-extension')">file extensions</span> mean, how the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file system</span> keeps track of everything, and why good organization makes your computer faster and easier to use.
+            </p>
+          </div>
+        </section>
+<section class="ch-sec" id="how-it-works" data-n="02">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
+
+            <div class="mt-6">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 uppercase tracking-wide">Level 1 &mdash; Simple</span>
+              <h3 class="text-xl font-display font-bold mt-3">Deeper Dive</h3>
+              <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                Think of your computer like a giant toy box. If you throw all your toys into the box without sorting them, finding one specific toy is hard. But if you use smaller boxes inside — one for LEGO bricks, one for cars, one for action figures — you always know where everything is.
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                On a computer, a <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span></strong> is like one toy or one drawing. A <strong class="text-brand-200">folder</strong> is like the smaller box that holds similar things together. You can put folders inside other folders, just like putting a small box inside a bigger one.
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                When you double-click a folder, you open it to see what is inside. When you double-click a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span>, the computer opens it with the right program — a picture opens in a photo viewer, a song plays in a music player, a document opens in a word processor. The computer knows which program to use because every <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> has a special label called a <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-extension')">file extension</span></strong> — like <code class="text-brand-300 font-mono text-xs">.jpg</code> for pictures or <code class="text-brand-300 font-mono text-xs">.mp3</code> for music.
+              </p>
+            </div>
+
+            <div class="mt-8">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 uppercase tracking-wide">Level 2 &mdash; Teen</span>
+              <h3 class="text-xl font-display font-bold mt-3">File Systems and Organization</h3>
+              <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                Every operating system includes a <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file system</span></strong> — the software that manages how data is stored, named, and retrieved. The most common <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file systems</span> are NTFS (Windows), APFS (macOS), and ext4 (Linux). They differ in features like security, maximum <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> size, and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('journaling')">journaling</span> (protecting against data loss during crashes).
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">Files</span> live in a hierarchy that starts at the <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('root-directory')">root directory</span></strong> (like <code class="text-brand-300 font-mono text-xs">C:\</code> on Windows or <code class="text-brand-300 font-mono text-xs">/</code> on macOS/Linux). From there, folders branch out like an upside-down tree. The <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('path')">path</span></strong> to a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> describes its location: <code class="text-brand-300 font-mono text-xs">C:\Users\Alice\Documents\report.docx</code> tells you exactly which folders to open to reach the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span>.
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-extension')">File extensions</span></strong> (like <code class="text-brand-300 font-mono text-xs">.pdf</code>, <code class="text-brand-300 font-mono text-xs">.png</code>, <code class="text-brand-300 font-mono text-xs">.exe</code>) tell the OS what type of data the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> contains and which application should open it. Extensions are usually hidden by default, but you can configure your OS to show them. Renaming a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file's</span> extension does not change its contents — it just confuses the OS about which program to use.
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('metadata')">Metadata</span></strong> is extra information stored alongside each <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span>: the date it was created, the date it was last modified, its size, its permissions (who can read or edit it), and sometimes tags or comments. This <span class="vocab cursor-pointer" onclick="scrollToVocabulary('metadata')">metadata</span> helps both you and the operating system sort and find <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span> quickly.
+              </p>
+            </div>
+
+            <div class="mt-8">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 uppercase tracking-wide">Level 3 &mdash; Adult</span>
+              <h3 class="text-xl font-display font-bold mt-3">Under the Hood: How File Systems Really Work</h3>
+              <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                At the hardware level, a hard drive or SSD is divided into tiny storage units called <strong class="text-brand-200">sectors</strong> (typically 512 bytes or 4 KB each). The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file system</span> groups sectors into <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('cluster')">clusters</span></strong> (or blocks) — the smallest amount of space a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> can occupy. A 1 KB <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> on a 4 KB <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cluster')">cluster</span> system wastes 3 KB; this wasted space is called <strong class="text-brand-200">slack space</strong>.
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file system</span> maintains a <strong class="text-brand-200">master table</strong> (like the MFT in NTFS or the inode table in ext4) that maps each <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> to its <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cluster')">clusters</span> on disk. When you open a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span>, the OS looks up its location in this table, then reads the data from those sectors. This is why deleting a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> is instant — the OS simply marks those <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cluster')">clusters</span> as "free" in the table without erasing the actual data. Until the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cluster')">clusters</span> are overwritten, the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> can often be recovered with data recovery tools.
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('fragmentation')">Fragmentation</span></strong> occurs when a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> is split across non-adjacent <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cluster')">clusters</span>. On HDDs this slows read speed because the read head must physically move. SSDs are less affected but still experience write amplification. Modern <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file systems</span> and operating systems include automatic defragmentation (for HDDs) or TRIM commands (for SSDs) to optimize performance.
+              </p>
+              <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+                <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('journaling')">Journaling</span></strong> is a feature that records pending <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> operations in a log (journal) before executing them. If the system crashes mid-operation, the journal allows the OS to pick up where it left off or roll back the partial change — preventing the catastrophic data loss that plagued early <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file systems</span>. NTFS, APFS, and ext3/ext4 all use <span class="vocab cursor-pointer" onclick="scrollToVocabulary('journaling')">journaling</span> (though APFS uses a more modern copy-on-write approach).
+              </p>
+            </div>
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Advanced</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              At a deeper level, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span> &amp; folders involves rules and patterns that engineers use worldwide. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">File</span> follows standards so different brands and devices can still work together. That is why your phone, school laptop, and game console can all connect to the same network or use the same apps.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('folder-directory')">Folder (Directory)</span> does not happen in a straight line. Systems often use backup <span class="vocab cursor-pointer" onclick="scrollToVocabulary('path')">paths</span>, error checking, and retries so information arrives correctly. When something fails, smart <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-extension')">File Extension</span> design helps the system recover instead of shutting down completely.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Scientists and engineers keep improving these systems every year — making them faster, safer, and more energy-efficient. The ideas you learn in this chapter are the same building blocks used in real data centers, robots, apps, and websites around the world.
+            </p></div>
+        </section>
+<section class="ch-sec" id="vocabulary" data-n="03">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Vocabulary Table</h2>
+            <div class="mt-4 overflow-x-auto">
+              <table class="vocab-table w-full text-sm">
+                <thead>
+                  <tr>
+                    <th class="text-theme">Term</th>
+                    <th class="text-theme">Definition</th>
+                  </tr>
+                </thead>
+                <tbody class="text-theme-muted">
+                  <tr id="vocab-file"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">File</span></td><td>A container that holds data such as a document, image, or program.</td></tr>
+                  <tr id="vocab-folder-directory"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('folder-directory')">Folder (Directory)</span></td><td>A container used to organize <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span> and other folders into a hierarchy.</td></tr>
+                  <tr id="vocab-file-extension"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-extension')">File Extension</span></td><td>A suffix (e.g., .pdf, .jpg) that indicates the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> type and associated application.</td></tr>
+                  <tr id="vocab-file-system"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">File System</span></td><td>The software that manages how data is stored, named, and retrieved on a storage device.</td></tr>
+                  <tr id="vocab-path"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('path')">Path</span></td><td>A string that specifies the location of a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> or folder in the directory tree.</td></tr>
+                  <tr id="vocab-root-directory"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('root-directory')">Root Directory</span></td><td>The top-level directory from which all other folders and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span> branch.</td></tr>
+                  <tr id="vocab-metadata"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('metadata')">Metadata</span></td><td>Data about a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span>, including size, creation date, permissions, and tags.</td></tr>
+                  <tr id="vocab-cluster"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('cluster')">Cluster</span></td><td>The smallest unit of disk space a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file system</span> can allocate to a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span>.</td></tr>
+                  <tr id="vocab-journaling"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('journaling')">Journaling</span></td><td>A feature that logs pending operations to protect against data loss during crashes.</td></tr>
+                  <tr id="vocab-fragmentation"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('fragmentation')">Fragmentation</span></td><td>A condition where a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> is split into non-contiguous <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cluster')">clusters</span>, slowing access times.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="fun-facts" data-n="04">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Fun Facts About Files and Folders</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <div class="glass-panel p-4">
+                <p class="text-lg font-display font-bold text-brand-200">The first <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file system</span></p>
+                <p class="text-sm text-theme-muted mt-1">Early computers had no <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file systems</span>. Programs loaded data directly from magnetic tape by rewinding to the right position. The first true <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file system</span> was IBM's ICF in the 1960s.</p>
+              </div>
+              <div class="glass-panel p-4">
+                <p class="text-lg font-display font-bold text-brand-200">Trash is a folder</p>
+                <p class="text-sm text-theme-muted mt-1">When you delete a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span>, it moves to the Recycle Bin or Trash — which is just a special hidden folder. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> is not actually erased until you empty the trash.</p>
+              </div>
+              <div class="glass-panel p-4">
+                <p class="text-lg font-display font-bold text-brand-200">NTFS supports giant <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span></p>
+                <p class="text-sm text-theme-muted mt-1">NTFS can theoretically handle <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span> up to 16 exabytes (16 billion GB). In practice, other limits kick in long before that.</p>
+              </div>
+              <div class="glass-panel p-4">
+                <p class="text-lg font-display font-bold text-brand-200">Dot <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span> are hidden</p>
+                <p class="text-sm text-theme-muted mt-1">On Linux and macOS, any <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> whose name starts with a dot (like <code class="text-brand-300 font-mono text-xs">.bashrc</code>) is automatically hidden from normal directory listings — a convention borrowed from Unix.</p>
+              </div>
+              <div class="glass-panel p-4">
+                <p class="text-lg font-display font-bold text-brand-200">FAT32 has a 4 GB limit</p>
+                <p class="text-sm text-theme-muted mt-1">The old FAT32 <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file system</span> (used on USB drives) cannot store any single <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> larger than 4 GB. That is why modern drives use exFAT or NTFS.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram" data-n="05">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
+            <a href="diagrams/diagram-11-files/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>Files and Folders</strong>. It shows a visual file system hierarchy showing folders, files, and their organization structure.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>click to open and close folders; double-click files to see their contents; drag files to move them between folders</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>the file system organizes data in a hierarchical structure of folders and files, making it easy to find and manage information</span>
+            </li>
+            </ul>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="knowledge-check" data-n="06">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
+            <p class="mt-2 text-sm text-theme-muted">Test your understanding of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span>, folders, and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file systems</span>.</p>
+
+            <div class="mt-6 space-y-6">
+              <div class="glass-panel p-4">
+                <p class="font-display font-semibold text-brand-200 text-sm">1. What does a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-extension')">file extension</span> tell the operating system?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span>The size of the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span></span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span>Which application should open the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span></span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span>When the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span> was created</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span>The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file's</span> location on disk</span></label>
+                </div>
+                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1">Which application should open the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">file</span>.</p></details>
+              </div>
+
+              <div class="glass-panel p-4">
+                <p class="font-display font-semibold text-brand-200 text-sm">2. Which <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file system</span> is commonly used on modern Windows computers?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span>FAT32</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span>ext4</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span>NTFS</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span>APFS</span></label>
+                </div>
+                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1">NTFS (New Technology <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">File System</span>).</p></details>
+              </div>
+
+              <div class="glass-panel p-4">
+                <p class="font-display font-semibold text-brand-200 text-sm">3. What is the purpose of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('journaling')">journaling</span> in a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file-system')">file system</span>?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> <span>To compress <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span> and save space</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> <span>To encrypt <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span> for security</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> <span>To protect data integrity during crashes</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> <span>To automatically back up <span class="vocab cursor-pointer" onclick="scrollToVocabulary('file')">files</span></span></label>
+                </div>
+                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1">To protect data integrity during crashes by logging pending operations.</p></details>
+              </div>
+            </div>
+          </div>
+        </section>
+<nav class="pager" aria-label="Chapter navigation">
+    <a class="pg pg-prev" href="chapter-10-how-computers-communicate.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><i>Previous</i><b>How Computers Communicate</b></span></a>
+    <a class="pg pg-next" href="chapter-12-the-boot-process.html" data-complete="m2c11"><span><i>Next</i><b>The Boot Process</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  </article>
+</div>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="foot-top">
+      <a class="foot-word" href="../../../../index.html"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span>Consica Labs</a>
+      <a class="btn btn-foot" href="mailto:info@consicalabs.com"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>info@consicalabs.com</a>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Products</h4><a href="../../../../products/academy.html">Consica Academy</a><a href="../../../../products/ai-systems.html">AI Systems</a><a href="../../../../products/lms.html">LMS Platforms</a><a href="../../../../products/school-systems.html">School Systems</a><a href="../../../../products/saas-tools.html">SaaS Tools</a><a href="../../../../products/enterprise.html">Enterprise Software</a></div>
+      <div><h4>Academy</h4><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><a href="../../../../products/courses/builder-pack.html">Builder Pack</a><a href="../../../../tools/index.html">Tools</a><a href="../../../../services.html">Services</a></div>
+      <div><h4>Company</h4><a href="../../../../about.html">About</a><a href="../../../../team.html">Team</a><a href="../../../../lab.html">Innovation Lab</a><a href="../../../../careers.html">Careers</a><a href="../../../../contact.html">Contact</a></div>
+      <div><h4>Legal</h4><a href="../../../../terms-and-conditions.html">Terms and Conditions</a><a href="../../../../privacy.html">Privacy</a></div>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 Consica Labs</span><span>Shivasatakshi, Nepal</span></div>
+  </div>
+</footer>
+<script src="../../../../shared/lab/js/lab.js" defer></script>
+<script src="../../../../shared/lab/js/course.js" defer></script>
+</body>
+</html>

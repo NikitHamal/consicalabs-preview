@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8ff">
+<title>GPU & Expansion Cards | Computer Assembly | Consica Academy</title>
+<meta name="description" content="Installing graphics cards and expansion cards">
+<link rel="canonical" href="https://consicalabs.com/products/courses/lessons/module3/chapter-9-gpu-and-expansion.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module3/chapter-9-gpu-and-expansion.html"><meta property="og:title" content="GPU & Expansion Cards | Computer Assembly | Consica Academy"><meta property="og:description" content="Installing graphics cards and expansion cards"><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../../assets/icons/favicon.svg" type="image/svg+xml" id="fav">
+<link rel="icon" href="../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('consica-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme',t);r.classList.add(t,'js');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0b1017':'#f5f8ff'})()</script>
+<link rel="stylesheet" href="../../../../shared/lab/css/tokens.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/shapes.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/base.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/components.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/utilities.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/legacy.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/course.css">
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl-mark" viewBox="86 70 1395 1428"><path fill="currentColor" fill-rule="evenodd" d="M868 73.3A714 714 0 1 0 800 1498H1481V1193H800A409 409 0 1 1 868 380.7Z M868 587.4V657A479 479 0 0 0 953 926A208 208 0 1 1 868 587.4Z M931 73H1218V657A129 127 0 0 0 1347 784H1481V1071H1347A416 414 0 0 1 931 657Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="brand" href="../../../../index.html" aria-label="Consica Labs home"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span><span class="brand-name">Consica Labs</span></a>
+    <nav class="bar-nav" aria-label="Primary">
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-products">Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <a class="bar-link is-on" href="../../../../products/academy.html" aria-current="page">Academy</a>
+      <a class="bar-link" href="../../../../services.html">Services</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-company">Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+    </nav>
+    <div class="bar-end">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn btn-sm bar-cta" href="../../../../contact.html">Contact us</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <i class="bar-prog" aria-hidden="true"></i>
+  <div class="mega" id="mm-products" hidden>
+    <div class="mega-in">
+      <div class="mm-grid"><a class="mm-row" href="../../../../products/academy.html">
+        <span class="ico shp shp-cookie t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+        <span class="mm-text"><b>Consica Academy</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/ai-systems.html">
+        <span class="ico shp shp-flower t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+        <span class="mm-text"><b>AI Systems</b><i>Intelligence</i></span></a><a class="mm-row" href="../../../../products/lms.html">
+        <span class="ico shp shp-sunny t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg></span>
+        <span class="mm-text"><b>LMS Platforms</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/school-systems.html">
+        <span class="ico shp shp-clover t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg></span>
+        <span class="mm-text"><b>School Systems</b><i>Education</i></span></a><a class="mm-row" href="../../../../products/saas-tools.html">
+        <span class="ico shp shp-burst t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>
+        <span class="mm-text"><b>SaaS Tools</b><i>SaaS</i></span></a><a class="mm-row" href="../../../../products/enterprise.html">
+        <span class="ico shp shp-pebble t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg></span>
+        <span class="mm-text"><b>Enterprise Software</b><i>Enterprise</i></span></a></div>
+      <aside class="mm-feature">
+        <h3>Consica Academy</h3>
+        <div class="mm-chips">
+          <a class="chip" href="../../../../products/courses/explorer-pack.html">Explorer Pack</a>
+          <a class="chip" href="../../../../products/courses/builder-pack.html">Builder Pack</a>
+          <a class="chip" href="../../../../tools/index.html">Tools</a>
+        </div>
+        <a class="btn btn-sm mm-all" href="../../../../products/index.html">All products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </aside>
+    </div>
+  </div>
+  <div class="mega mega-sm" id="mm-company" hidden>
+    <div class="mega-in"><div class="mm-grid mm-grid-sm"><a class="mm-row" href="../../../../about.html">
+        <span class="ico shp shp-sunny t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <span class="mm-text"><b>About</b></span></a><a class="mm-row" href="../../../../team.html">
+        <span class="ico shp shp-clover t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span>
+        <span class="mm-text"><b>Team</b></span></a><a class="mm-row" href="../../../../lab.html">
+        <span class="ico shp shp-burst t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+        <span class="mm-text"><b>Innovation Lab</b></span></a><a class="mm-row" href="../../../../careers.html">
+        <span class="ico shp shp-pebble t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span>
+        <span class="mm-text"><b>Careers</b></span></a><a class="mm-row" href="../../../../contact.html">
+        <span class="ico shp shp-cookie t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></span>
+        <span class="mm-text"><b>Contact</b></span></a></div></div>
+  </div>
+</header>
+<div class="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-body">
+    <details class="sh-group"><summary>Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../products/academy.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>Consica Academy</span></a><a class="sh-link" href="../../../../products/ai-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>AI Systems</span></a><a class="sh-link" href="../../../../products/lms.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg><span>LMS Platforms</span></a><a class="sh-link" href="../../../../products/school-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg><span>School Systems</span></a><a class="sh-link" href="../../../../products/saas-tools.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>SaaS Tools</span></a><a class="sh-link" href="../../../../products/enterprise.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg><span>Enterprise Software</span></a><a class="sh-link" href="../../../../products/index.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>All products</span></a></div>
+    </details>
+    <a class="sh-top" href="../../../../products/academy.html">Academy</a>
+    <a class="sh-top" href="../../../../services.html">Services</a>
+    <details class="sh-group"><summary>Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../about.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>About</span></a><a class="sh-link" href="../../../../team.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Team</span></a><a class="sh-link" href="../../../../lab.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg><span>Innovation Lab</span></a><a class="sh-link" href="../../../../careers.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span>Careers</span></a><a class="sh-link" href="../../../../contact.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><span>Contact</span></a></div>
+    </details>
+  </div>
+  <div class="sheet-foot"><a class="btn sf-cta" href="../../../../contact.html">Contact us <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button><button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button></div></div></div>
+<main id="main" class="lesson reader">
+<header class="chero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../products/academy.html">Academy</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="computer-assembly.html">Module 03</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span aria-current="page">Chapter 09</span></nav>
+  <div class="chero-card tn-aqua">
+    <div class="chero-text">
+      <span class="chip">Chapter 9 of 14</span>
+      <h1 class="display">GPU &amp; Expansion Cards</h1>
+      <p class="lede">Installing graphics cards and expansion cards</p>
+      <div class="btn-pair"><a class="btn" href="diagrams/diagram-09-gpu/index.html">Open diagram <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-tonal" href="#knowledge-check">Take the quiz</a></div>
+    </div>
+    <div class="stats stats-in"><div class="stat"><b>6</b><span>Sections</span></div><div class="stat"><b>10</b><span>Terms</span></div><div class="stat"><b>3</b><span>Questions</span></div></div>
+  </div>
+</div></header>
+<div class="wrap ch-grid">
+  <aside class="ch-aside" aria-label="Chapter tools">
+    <details class="ch-box" open><summary>On this page <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc"><li><a href="#introduction" data-spy="introduction"><span>01</span>Introduction</a></li><li><a href="#how-it-works" data-spy="how-it-works"><span>02</span>How It Works</a></li><li><a href="#vocabulary" data-spy="vocabulary"><span>03</span>Vocabulary Table</a></li><li><a href="#fun-facts" data-spy="fun-facts"><span>04</span>Fun Facts</a></li><li><a href="#interactive-diagram" data-spy="interactive-diagram"><span>05</span>Interactive Diagram</a></li><li><a href="#knowledge-check" data-spy="knowledge-check"><span>06</span>Knowledge Check</a></li></ol></details>
+    <details class="ch-box ch-box-mod"><summary>Module 03 <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc toc-ch"><li><a href="chapter-1-what-is-computer-assembly.html" data-ch="m3c1"><span>01</span>What Is Computer Assembly?<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-safety-and-tools.html" data-ch="m3c2"><span>02</span>Safety &amp; Tools<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-the-motherboard.html" data-ch="m3c3"><span>03</span>The Motherboard<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-cpu-installation.html" data-ch="m3c4"><span>04</span>CPU Installation<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-ram-installation.html" data-ch="m3c5"><span>05</span>RAM Installation<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-storage-installation.html" data-ch="m3c6"><span>06</span>Storage Installation<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-power-supply.html" data-ch="m3c7"><span>07</span>Power Supply Unit<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-case-and-cooling.html" data-ch="m3c8"><span>08</span>Case &amp; Cooling<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-gpu-and-expansion.html" aria-current="page" data-ch="m3c9"><span>09</span>GPU &amp; Expansion Cards<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-connecting-cables.html" data-ch="m3c10"><span>10</span>Connecting Cables<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-bios-and-uefi.html" data-ch="m3c11"><span>11</span>BIOS &amp; UEFI Setup<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-installing-os.html" data-ch="m3c12"><span>12</span>Installing an OS<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-drivers-and-software.html" data-ch="m3c13"><span>13</span>Drivers &amp; Software<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-troubleshooting.html" data-ch="m3c14"><span>14</span>Troubleshooting &amp; Maintenance<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
+    <button class="btn btn-tonal btn-sm ch-done" type="button" data-mark="m3c9"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
+  </aside>
+  <article class="ch-body" data-chapter="m3c9">
+<section class="ch-sec" id="introduction" data-n="01">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              You have installed the motherboard, CPU, RAM, storage, and power supply. Your computer has all the essentials to run — but it cannot display anything on a screen. For that, you need a <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('graphics-card')">graphics card</span></span> (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span>). And to add wireless networking, extra USB ports, sound, or other capabilities, you need <span class="text-brand-200">expansion cards</span>.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              The Graphics Processing Unit (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span>) is one of the most important components for gaming, video editing, 3D rendering, and machine learning. It is a specialised processor designed to handle thousands of parallel calculations simultaneously — perfect for rendering images, videos, and complex visual effects.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Expansion cards plug into <span class="text-brand-200">PCIe slots</span> on the motherboard and add functionality that the motherboard does not include by default. Common expansion cards include Wi-Fi/Bluetooth adapters, sound cards, USB expansion cards, and capture cards.
+            </p>
+          </div>
+        </section>
+<section class="ch-sec" id="how-it-works" data-n="02">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
+
+            <div class="mt-4 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+              <p class="text-sm text-theme-muted">A <span class="vocab cursor-pointer" onclick="scrollToVocabulary('graphics-card')">graphics card</span> is like a dedicated art studio inside your computer. While the CPU is the general manager who handles all kinds of tasks, the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> is a team of thousands of artists who specialise in drawing pictures — and they all work at the same time.</p>
+            </div>
+
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+              <p class="text-sm font-semibold text-brand-200 mb-3">Household Object Analogy</p>
+              <p class="text-sm text-theme-muted">Imagine cooking a large meal. The CPU is the head chef who coordinates everything. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> is the pastry team — a group of specialists working in parallel to decorate 100 cupcakes at once. Each decorator works on one cupcake, but together they finish the batch incredibly fast. That is parallel processing: many simple tasks done simultaneously.</p>
+            </div>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">The Graphics Card (Discrete GPU)</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              A discrete <span class="vocab cursor-pointer" onclick="scrollToVocabulary('graphics-card')">graphics card</span> is a separate circuit board that contains its own processor (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> chip), memory (<span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('vram')">VRAM</span></span>), cooling system, and power circuitry. It connects to the motherboard via the <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('pcie-x16')">PCIe x16</span></span> slot — the longest PCIe slot on the motherboard, designed specifically for <span class="vocab cursor-pointer" onclick="scrollToVocabulary('graphics-card')">graphics cards</span>.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Modern <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPUs</span> are powerful consumers of electricity. A high-end card like the NVIDIA GeForce RTX 4090 can draw over 450 watts under load — more than many entire desktop computers. For this reason, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('graphics-card')">graphics cards</span> have dedicated power connectors (6-pin, 8-pin, or the new 12VHPWR connector) that connect directly to the power supply.
+            </p>
+
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="glass-panel p-5 rounded-xl border border-brand-500/10">
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
+                  </div>
+                  <h4 class="font-display font-semibold text-base text-brand-200">Display Outputs</h4>
+                </div>
+                <p class="text-sm text-theme-muted">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU's</span> output ports face out the back of the case through <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('slot-bracket')">slot brackets</span></span>. Common outputs include <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('hdmi')">HDMI</span></span> (for monitors and TVs), <span class="text-brand-200">DisplayPort</span> (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('dp')">DP</span>, for high-resolution monitors), and older DVI or VGA ports.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl border border-brand-500/10">
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                  </div>
+                  <h4 class="font-display font-semibold text-base text-brand-200">VRAM</h4>
+                </div>
+                <p class="text-sm text-theme-muted">Video RAM is the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU's</span> dedicated memory, used to store textures, frame buffers, and 3D data. Unlike system RAM, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('vram')">VRAM</span> is optimised for high-<span class="vocab cursor-pointer" onclick="scrollToVocabulary('bandwidth')">bandwidth</span> streaming to the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> cores. Modern cards have 8&ndash;24 GB of GDDR6 or GDDR6X memory.</p>
+              </div>
+            </div>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Installing a Graphics Card</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Installing a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> is straightforward but requires care due to the card's size and weight:
+            </p>
+            <div class="mt-4 space-y-3 text-sm text-theme-muted">
+              <p class="flex items-start gap-2"><span class="text-brand-200 font-semibold mt-0.5">1.</span> Identify the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('pcie-x16')">PCIe x16</span> slot nearest to the CPU. Remove the corresponding <span class="vocab cursor-pointer" onclick="scrollToVocabulary('expansion-slot')">expansion slot</span> covers from the rear of the case.</p>
+              <p class="flex items-start gap-2"><span class="text-brand-200 font-semibold mt-0.5">2.</span> Unlock the PCIe slot latch (if present) by pushing it down. Align the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU's</span> gold contact fingers with the slot.</p>
+              <p class="flex items-start gap-2"><span class="text-brand-200 font-semibold mt-0.5">3.</span> Press the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> firmly and evenly into the slot until you hear the latch click. The card should sit level.</p>
+              <p class="flex items-start gap-2"><span class="text-brand-200 font-semibold mt-0.5">4.</span> Secure the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU's</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('slot-bracket')">slot bracket</span> to the case using the screws you removed from the slot covers.</p>
+              <p class="flex items-start gap-2"><span class="text-brand-200 font-semibold mt-0.5">5.</span> Connect the PCIe power cables from the PSU to the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU's</span> power connectors. Ensure each cable is fully seated.</p>
+              <p class="flex items-start gap-2"><span class="text-brand-200 font-semibold mt-0.5">6.</span> For heavy cards, use the included support bracket or an aftermarket <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> support to prevent sagging.</p>
+            </div>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Other Expansion Cards</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Beyond the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span>, you may want to install other expansion cards. These typically use shorter PCIe slots (x1, x4, or x8):
+            </p>
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="glass-panel p-4 rounded-xl border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200 mb-1">Wi-Fi / Bluetooth</p>
+                <p class="text-sm text-theme-muted">Adds wireless networking and Bluetooth connectivity. Useful if your motherboard lacks built-in Wi-Fi. Some cards include an antenna that mounts on the rear I/O panel.</p>
+              </div>
+              <div class="glass-panel p-4 rounded-xl border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200 mb-1">Sound Card</p>
+                <p class="text-sm text-theme-muted">Provides higher-quality audio processing than onboard sound. Includes multiple analogue and digital audio outputs for audiophile headphones, studio monitors, or surround sound systems.</p>
+              </div>
+              <div class="glass-panel p-4 rounded-xl border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200 mb-1">Capture Card</p>
+                <p class="text-sm text-theme-muted">Captures video from external sources (game consoles, cameras) for streaming or recording. Plugs into PCIe and often has <span class="vocab cursor-pointer" onclick="scrollToVocabulary('hdmi')">HDMI</span> input and output pass-through ports.</p>
+              </div>
+            </div>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Deeper Dive</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Modern <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPUs</span> contain thousands of <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('cuda-core')">CUDA cores</span></span> (NVIDIA) or <span class="text-brand-200">Stream Processors</span> (AMD) that execute shader programs in parallel. Each core handles a single pixel, vertex, or compute task. A <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> with 10,000 cores running at 2.5 GHz can perform over 40 trillion floating-point operations per second (TFLOPS).
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              The PCIe interface itself has evolved through generations. PCIe 4.0 offers 16 GT/s per lane (about 2 GB/s per lane in each direction), while PCIe 5.0 doubles that to 32 GT/s. A <span class="vocab cursor-pointer" onclick="scrollToVocabulary('pcie-x16')">PCIe x16</span> slot in 5.0 can deliver up to 64 GB/s total <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bandwidth')">bandwidth</span> — more than enough for even the most demanding graphics workloads.
+            </p>
+
+            <div class="mt-5 p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+              <p class="text-sm font-semibold text-brand-200 mb-2">Key Insight</p>
+              <p class="text-sm text-theme-muted">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> is often the most expensive component in a gaming PC, but it is also the one that makes the biggest difference in gaming performance. Pairing a powerful <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> with a weaker CPU can still deliver great frame rates — but a weak <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> will bottleneck even the fastest CPU.</p>
+            </div>
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Advanced</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              At a deeper level, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">gpu</span> &amp; expansion cards involves rules and patterns that engineers use worldwide. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> follows standards so different brands and devices can still work together. That is why your phone, school laptop, and game console can all connect to the same network or use the same apps.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('graphics-card')">Graphics Card</span> does not happen in a straight line. Systems often use backup paths, error checking, and retries so information arrives correctly. When something fails, smart <span class="vocab cursor-pointer" onclick="scrollToVocabulary('pcie-x16')">PCIe x16</span> helps the system recover instead of shutting down completely.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Scientists and engineers keep improving these systems every year — making them faster, safer, and more energy-efficient. The ideas you learn in this chapter are the same building blocks used in real data centers, robots, apps, and websites around the world.
+            </p></div>
+        </section>
+<section class="ch-sec" id="vocabulary" data-n="03">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Vocabulary Table</h2>
+            <div class="mt-4 overflow-x-auto">
+              <table class="vocab-table w-full text-sm">
+                <thead>
+                  <tr>
+                    <th class="text-theme">Term</th>
+                    <th class="text-theme">Definition</th>
+                  </tr>
+                </thead>
+                <tbody class="text-theme-muted">
+                  <tr id="vocab-gpu"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span></td><td>Graphics Processing Unit — a specialised processor for parallel rendering and computation</td></tr>
+                  <tr id="vocab-graphics-card"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('graphics-card')">Graphics Card</span></td><td>A complete circuit board containing a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span>, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('vram')">VRAM</span>, cooling, and display outputs that plugs into PCIe</td></tr>
+                  <tr id="vocab-pcie-x16"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('pcie-x16')">PCIe x16</span></td><td>The primary <span class="vocab cursor-pointer" onclick="scrollToVocabulary('expansion-slot')">expansion slot</span> on a motherboard used for <span class="vocab cursor-pointer" onclick="scrollToVocabulary('graphics-card')">graphics cards</span>, offering 16 data lanes</td></tr>
+                  <tr id="vocab-dp"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('dp')">DP</span></td><td>DisplayPort — a digital display interface capable of high resolutions and refresh rates</td></tr>
+                  <tr id="vocab-hdmi"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('hdmi')">HDMI</span></td><td>High-Definition Multimedia Interface — a common audio/video interface for monitors and TVs</td></tr>
+                  <tr id="vocab-vram"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('vram')">VRAM</span></td><td>Video RAM — dedicated memory on a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('graphics-card')">graphics card</span> used to store image data and textures</td></tr>
+                  <tr id="vocab-slot-bracket"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('slot-bracket')">Slot Bracket</span></td><td>The metal piece on the rear of an expansion card that secures it to the case and exposes its ports</td></tr>
+                  <tr id="vocab-expansion-slot"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('expansion-slot')">Expansion Slot</span></td><td>A slot on the motherboard that accepts add-on cards (PCIe, PCI, etc.) to extend functionality</td></tr>
+                  <tr id="vocab-cuda-core"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('cuda-core')">CUDA Core</span></td><td>NVIDIA's parallel processing unit inside a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span>, used for general-purpose <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> computing</td></tr>
+                  <tr id="vocab-bandwidth"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('bandwidth')">Bandwidth</span></td><td>The rate at which data can be transferred between the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> and the rest of the system via PCIe</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="fun-facts" data-n="04">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Fun Facts</h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted">The first <span class="vocab cursor-pointer" onclick="scrollToVocabulary('graphics-card')">graphics card</span>, the IBM 8514/A (1987), could display 1024x768 resolution with 256 colours. Today's RTX 4090 can render 4K at over 120 FPS in modern games — more than a million times the pixel throughput.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPUs</span> are not just for graphics. Their parallel processing architecture makes them excellent for AI training, cryptocurrency mining, scientific simulations, and protein folding. NVIDIA's CUDA platform allows developers to use <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPUs</span> for general-purpose computing (GPGPU).</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted">The largest <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> ever made is NVIDIA's A100, designed for data centres. It measures a massive 826 mm<sup>2</sup> — nearly the size of a credit card — and contains 54 billion transistors. It costs upwards of $10,000.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> "sag" is a real concern with modern cards. A heavy three-slot card like the RTX 4090 can weigh over 2 kg. Without support, the weight can damage the PCIe slot over time or cause the card to lose contact. Many cases now include <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> support brackets.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6V2m0 4a8 8 0 100 16 8 8 0 000-16z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted">The PCI Express standard was introduced in 2003 as a replacement for PCI and AGP. The name "Express" refers to the high-speed serial point-to-point connection, which replaced the slower shared parallel bus architecture of PCI.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram" data-n="05">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see GPU and expansion card installation in action.</p>
+            <a href="diagrams/diagram-09-gpu/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>GPU and Expansion Cards</strong>. It shows a graphics card being installed into a PCIe slot, showing connectors and bracket.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>click to insert the GPU; watch it lock into the PCIe slot; see the power connectors being attached; hover over ports</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>expansion cards like GPUs plug into PCIe slots on the motherboard to add specialized processing capabilities</span>
+            </li>
+            </ul>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="knowledge-check" data-n="06">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
+
+            <div class="mt-6 space-y-6">
+
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">1. Which PCIe slot is typically used for a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('graphics-card')">graphics card</span>?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> PCIe x1</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> PCIe x4</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('pcie-x16')">PCIe x16</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> PCIe x8</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('pcie-x16')">PCIe x16</span></p>
+              </div>
+
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">2. What does <span class="vocab cursor-pointer" onclick="scrollToVocabulary('vram')">VRAM</span> stand for and what is its purpose?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> Virtual RAM — used to extend system memory</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> Video RAM — dedicated <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> memory for textures and frame buffers</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> Variable RAM — adjusts speed based on temperature</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> Volatile RAM — temporary storage for CPU</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> Video RAM — dedicated <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span> memory for textures and frame buffers</p>
+              </div>
+
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">3. Why might you install an expansion card other than a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('gpu')">GPU</span>?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> To make the computer run faster</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> To add functionality like Wi-Fi, better sound, or video capture</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> To replace the CPU</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> To increase storage capacity</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> To add functionality like Wi-Fi, better sound, or video capture</p>
+              </div>
+
+            </div>
+
+            <div class="mt-6 text-center">
+              <button type="button" id="reveal-answers-btn" class="btn-primary magnetic-btn text-sm py-3 px-6">Show Answers</button>
+            </div>
+
+            <script>
+              (function() {
+                var btn = document.getElementById('reveal-answers-btn');
+                if (btn) {
+                  btn.addEventListener('click', function() {
+                    var answers = document.querySelectorAll('.kb-answer');
+                    var hidden = false;
+                    answers.forEach(function(a) {
+                      if (!a.classList.contains('revealed')) hidden = true;
+                    });
+                    answers.forEach(function(a) {
+                      a.classList.toggle('revealed', hidden);
+                    });
+                    btn.textContent = hidden ? 'Hide Answers' : 'Show Answers';
+                  });
+                }
+              })();
+            </script>
+          </div>
+        </section>
+<nav class="pager" aria-label="Chapter navigation">
+    <a class="pg pg-prev" href="chapter-8-case-and-cooling.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><i>Previous</i><b>Case &amp; Cooling</b></span></a>
+    <a class="pg pg-next" href="chapter-10-connecting-cables.html" data-complete="m3c9"><span><i>Next</i><b>Connecting Cables</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  </article>
+</div>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="foot-top">
+      <a class="foot-word" href="../../../../index.html"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span>Consica Labs</a>
+      <a class="btn btn-foot" href="mailto:info@consicalabs.com"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>info@consicalabs.com</a>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Products</h4><a href="../../../../products/academy.html">Consica Academy</a><a href="../../../../products/ai-systems.html">AI Systems</a><a href="../../../../products/lms.html">LMS Platforms</a><a href="../../../../products/school-systems.html">School Systems</a><a href="../../../../products/saas-tools.html">SaaS Tools</a><a href="../../../../products/enterprise.html">Enterprise Software</a></div>
+      <div><h4>Academy</h4><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><a href="../../../../products/courses/builder-pack.html">Builder Pack</a><a href="../../../../tools/index.html">Tools</a><a href="../../../../services.html">Services</a></div>
+      <div><h4>Company</h4><a href="../../../../about.html">About</a><a href="../../../../team.html">Team</a><a href="../../../../lab.html">Innovation Lab</a><a href="../../../../careers.html">Careers</a><a href="../../../../contact.html">Contact</a></div>
+      <div><h4>Legal</h4><a href="../../../../terms-and-conditions.html">Terms and Conditions</a><a href="../../../../privacy.html">Privacy</a></div>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 Consica Labs</span><span>Shivasatakshi, Nepal</span></div>
+  </div>
+</footer>
+<script src="../../../../shared/lab/js/lab.js" defer></script>
+<script src="../../../../shared/lab/js/course.js" defer></script>
+</body>
+</html>

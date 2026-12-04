@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8ff">
+<title>Why the Internet Is Reliable | How Internet Works | Consica Academy</title>
+<meta name="description" content="Route redundancy — so failure is not fatal">
+<link rel="canonical" href="https://consicalabs.com/products/courses/lessons/module1/chapter-12-why-the-internet-is-reliable.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module1/chapter-12-why-the-internet-is-reliable.html"><meta property="og:title" content="Why the Internet Is Reliable | How Internet Works | Consica Academy"><meta property="og:description" content="Route redundancy — so failure is not fatal"><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../../assets/icons/favicon.svg" type="image/svg+xml" id="fav">
+<link rel="icon" href="../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('consica-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme',t);r.classList.add(t,'js');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0b1017':'#f5f8ff'})()</script>
+<link rel="stylesheet" href="../../../../shared/lab/css/tokens.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/shapes.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/base.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/components.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/utilities.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/legacy.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/course.css">
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl-mark" viewBox="86 70 1395 1428"><path fill="currentColor" fill-rule="evenodd" d="M868 73.3A714 714 0 1 0 800 1498H1481V1193H800A409 409 0 1 1 868 380.7Z M868 587.4V657A479 479 0 0 0 953 926A208 208 0 1 1 868 587.4Z M931 73H1218V657A129 127 0 0 0 1347 784H1481V1071H1347A416 414 0 0 1 931 657Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="brand" href="../../../../index.html" aria-label="Consica Labs home"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span><span class="brand-name">Consica Labs</span></a>
+    <nav class="bar-nav" aria-label="Primary">
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-products">Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <a class="bar-link is-on" href="../../../../products/academy.html" aria-current="page">Academy</a>
+      <a class="bar-link" href="../../../../services.html">Services</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-company">Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+    </nav>
+    <div class="bar-end">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn btn-sm bar-cta" href="../../../../contact.html">Contact us</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <i class="bar-prog" aria-hidden="true"></i>
+  <div class="mega" id="mm-products" hidden>
+    <div class="mega-in">
+      <div class="mm-grid"><a class="mm-row" href="../../../../products/academy.html">
+        <span class="ico shp shp-cookie t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+        <span class="mm-text"><b>Consica Academy</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/ai-systems.html">
+        <span class="ico shp shp-flower t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+        <span class="mm-text"><b>AI Systems</b><i>Intelligence</i></span></a><a class="mm-row" href="../../../../products/lms.html">
+        <span class="ico shp shp-sunny t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg></span>
+        <span class="mm-text"><b>LMS Platforms</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/school-systems.html">
+        <span class="ico shp shp-clover t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg></span>
+        <span class="mm-text"><b>School Systems</b><i>Education</i></span></a><a class="mm-row" href="../../../../products/saas-tools.html">
+        <span class="ico shp shp-burst t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>
+        <span class="mm-text"><b>SaaS Tools</b><i>SaaS</i></span></a><a class="mm-row" href="../../../../products/enterprise.html">
+        <span class="ico shp shp-pebble t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg></span>
+        <span class="mm-text"><b>Enterprise Software</b><i>Enterprise</i></span></a></div>
+      <aside class="mm-feature">
+        <h3>Consica Academy</h3>
+        <div class="mm-chips">
+          <a class="chip" href="../../../../products/courses/explorer-pack.html">Explorer Pack</a>
+          <a class="chip" href="../../../../products/courses/builder-pack.html">Builder Pack</a>
+          <a class="chip" href="../../../../tools/index.html">Tools</a>
+        </div>
+        <a class="btn btn-sm mm-all" href="../../../../products/index.html">All products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </aside>
+    </div>
+  </div>
+  <div class="mega mega-sm" id="mm-company" hidden>
+    <div class="mega-in"><div class="mm-grid mm-grid-sm"><a class="mm-row" href="../../../../about.html">
+        <span class="ico shp shp-sunny t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <span class="mm-text"><b>About</b></span></a><a class="mm-row" href="../../../../team.html">
+        <span class="ico shp shp-clover t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span>
+        <span class="mm-text"><b>Team</b></span></a><a class="mm-row" href="../../../../lab.html">
+        <span class="ico shp shp-burst t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+        <span class="mm-text"><b>Innovation Lab</b></span></a><a class="mm-row" href="../../../../careers.html">
+        <span class="ico shp shp-pebble t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span>
+        <span class="mm-text"><b>Careers</b></span></a><a class="mm-row" href="../../../../contact.html">
+        <span class="ico shp shp-cookie t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></span>
+        <span class="mm-text"><b>Contact</b></span></a></div></div>
+  </div>
+</header>
+<div class="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-body">
+    <details class="sh-group"><summary>Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../products/academy.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>Consica Academy</span></a><a class="sh-link" href="../../../../products/ai-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>AI Systems</span></a><a class="sh-link" href="../../../../products/lms.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg><span>LMS Platforms</span></a><a class="sh-link" href="../../../../products/school-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg><span>School Systems</span></a><a class="sh-link" href="../../../../products/saas-tools.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>SaaS Tools</span></a><a class="sh-link" href="../../../../products/enterprise.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg><span>Enterprise Software</span></a><a class="sh-link" href="../../../../products/index.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>All products</span></a></div>
+    </details>
+    <a class="sh-top" href="../../../../products/academy.html">Academy</a>
+    <a class="sh-top" href="../../../../services.html">Services</a>
+    <details class="sh-group"><summary>Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../about.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>About</span></a><a class="sh-link" href="../../../../team.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Team</span></a><a class="sh-link" href="../../../../lab.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg><span>Innovation Lab</span></a><a class="sh-link" href="../../../../careers.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span>Careers</span></a><a class="sh-link" href="../../../../contact.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><span>Contact</span></a></div>
+    </details>
+  </div>
+  <div class="sheet-foot"><a class="btn sf-cta" href="../../../../contact.html">Contact us <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button><button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button></div></div></div>
+<main id="main" class="lesson reader">
+<header class="chero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../products/academy.html">Academy</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="how-computer-works.html">Module 01</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span aria-current="page">Chapter 12</span></nav>
+  <div class="chero-card tn-azure">
+    <div class="chero-text">
+      <span class="chip">Chapter 12 of 14</span>
+      <h1 class="display">Why the Internet Is Reliable</h1>
+      <p class="lede">Route redundancy, so failure is not fatal</p>
+      <div class="btn-pair"><a class="btn" href="diagrams/diagram-12-route-redundancy/index.html">Open diagram <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-tonal" href="#knowledge-check">Take the quiz</a></div>
+    </div>
+    <div class="stats stats-in"><div class="stat"><b>11</b><span>Sections</span></div><div class="stat"><b>10</b><span>Terms</span></div><div class="stat"><b>0</b><span>Questions</span></div></div>
+  </div>
+</div></header>
+<div class="wrap ch-grid">
+  <aside class="ch-aside" aria-label="Chapter tools">
+    <details class="ch-box" open><summary>On this page <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc"><li><a href="#what-is-redundancy" data-spy="what-is-redundancy"><span>01</span>What Is Route Redundancy?</a></li><li><a href="#interactive-diagram" data-spy="interactive-diagram"><span>02</span>Interactive Diagram</a></li><li><a href="#introduction" data-spy="introduction"><span>03</span>Introduction</a></li><li><a href="#how-it-works" data-spy="how-it-works"><span>04</span>How It Works</a></li><li><a href="#vocabulary" data-spy="vocabulary"><span>05</span>Vocabulary Table</a></li><li><a href="#fun-facts" data-spy="fun-facts"><span>06</span>Fun Facts</a></li><li><a href="#misconceptions" data-spy="misconceptions"><span>07</span>Misconceptions</a></li><li><a href="#knowledge-check" data-spy="knowledge-check"><span>08</span>Knowledge Check</a></li><li><a href="#critical-thinking" data-spy="critical-thinking"><span>09</span>Critical Thinking</a></li><li><a href="#mini-projects" data-spy="mini-projects"><span>10</span>Mini Projects</a></li><li><a href="#teacher-notes" data-spy="teacher-notes"><span>11</span>Teacher Notes</a></li></ol></details>
+    <details class="ch-box ch-box-mod"><summary>Module 01 <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc toc-ch"><li><a href="chapter-1-what-is-the-internet.html" data-ch="m1c1"><span>01</span>What Is the Internet?<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-how-devices-connect.html" data-ch="m1c2"><span>02</span>How Devices Connect<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-what-happens-when-you-open-a-website.html" data-ch="m1c3"><span>03</span>What Happens When You Open a Website<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-understanding-servers.html" data-ch="m1c4"><span>04</span>Understanding Servers<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-packets.html" data-ch="m1c5"><span>05</span>Packets<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-ip-addresses.html" data-ch="m1c6"><span>06</span>IP Addresses<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-dns.html" data-ch="m1c7"><span>07</span>DNS<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-routers-and-data-paths.html" data-ch="m1c8"><span>08</span>Routers and Data Paths<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-undersea-internet-cables.html" data-ch="m1c9"><span>09</span>Undersea Internet Cables<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-data-centers.html" data-ch="m1c10"><span>10</span>Data Centers<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-the-journey-of-a-webpage.html" data-ch="m1c11"><span>11</span>The Journey of a Webpage<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-why-the-internet-is-reliable.html" aria-current="page" data-ch="m1c12"><span>12</span>Why the Internet Is Reliable<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-cloud-computing.html" data-ch="m1c13"><span>13</span>Cloud Computing<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-internet-safety-basics.html" data-ch="m1c14"><span>14</span>Internet Safety Basics<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
+    <button class="btn btn-tonal btn-sm ch-done" type="button" data-mark="m1c12"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
+  </aside>
+  <article class="ch-body" data-chapter="m1c12">
+<section class="ch-sec" id="what-is-redundancy" data-n="01">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">What Is Route Redundancy?</h2>
+            <p class="text-theme-muted leading-relaxed text-[14px] lg:text-base mt-4">The internet does not rely on a single path to send data. For any two points, there are multiple different routes a packet can take.</p>
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <h3 class="text-sm font-semibold text-brand-200 mb-1">Route A fails</h3>
+                <p class="text-xs text-theme-faint">A fiber optic cable is cut or a router goes offline.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <h3 class="text-sm font-semibold text-brand-200 mb-1">Route B takes over</h3>
+                <p class="text-xs text-theme-faint">Routers automatically detect the failure and redirect data around it in milliseconds.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram" data-n="02">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
+            <a href="diagrams/diagram-12-route-redundancy/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4">
+              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="text-theme-muted leading-relaxed text-[14px] lg:text-base mt-4">The interactive diagram for this chapter illustrates <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span> with a mesh of connected routers. You will see multiple paths between a source and destination. Clicking on any path will highlight it and show the sequence of routers it traverses. When you trigger a simulated failure (by clicking a router or cable), the diagram animates the rerouting process: affected paths turn red, routers recalculate, and alternative paths glow green as traffic shifts. The diagram also displays <span class="vocab cursor-pointer" onclick="scrollToVocabulary('latency')">latency</span> measurements for each path so you can compare the primary <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> with its backups.</p>
+          </div>
+        </section>
+<section class="ch-sec" id="introduction" data-n="03">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="text-theme-muted leading-relaxed text-[14px] lg:text-base mt-4">The internet was designed with a fundamental principle: no single point of failure should be able to take it down. This <span class="vocab cursor-pointer" onclick="scrollToVocabulary('resilience')">resilience</span> is built into every layer, from the physical cables on the ocean floor to the routing protocols that decide where your data goes next. In this chapter, we explore why the internet keeps working even when things go wrong.</p>
+          </div>
+        </section>
+<section class="ch-sec" id="how-it-works" data-n="04">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
+            <p class="text-theme-muted leading-relaxed text-[14px] lg:text-base mt-4">Think about how many ways you can get from your house to school. There's the main road, a side street, a path through the park, and maybe a shortcut behind the shops. If one road is closed for construction, you can take a different one and still arrive on time. The internet works the same way. When you visit a website, your data can travel along many different paths. If one path breaks &mdash; maybe a cable gets cut &mdash; your data simply takes another <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span>. That's why you can still watch videos and play games even when something breaks somewhere in the world.</p>
+            <p class="text-theme-muted leading-relaxed text-[14px] lg:text-base mt-4"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">Route</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span> is the internet's built-in backup system. Large networks called <span class="vocab cursor-pointer" onclick="scrollToVocabulary('autonomous-system')">Autonomous Systems</span> (ASes) connect to each other at Internet Exchange Points (IXPs). Each AS uses the Border Gateway Protocol (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('bgp')">BGP</span>) to share information about which networks it can reach and by what paths. When a router or cable fails, neighboring routers detect the outage within seconds and recalculate <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">routes</span> using <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bgp')">BGP</span>. The new path might be longer or slower, but data still gets through. This automatic rerouting happens without any human intervention, often in under a second. It's like a GPS navigation system that instantly finds a new <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> when you miss a turn.</p>
+            <p class="text-theme-muted leading-relaxed text-[14px] lg:text-base mt-4">Internet <span class="vocab cursor-pointer" onclick="scrollToVocabulary('resilience')">resilience</span> is achieved through multiple layers of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span>. At the physical layer, submarine cable systems like Marea (connecting the US to Europe) include multiple fiber pairs and diverse landing stations. At the network layer, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bgp')">BGP</span> maintains a routing table of available paths, using attributes like AS path length, MED, and local preference to select optimal <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">routes</span>. When a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bgp')">BGP</span> session drops due to a link failure, the NLRI (Network Layer Reachability Information) is withdrawn, triggering <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> recomputation across affected ASes. Convergence time varies from milliseconds (with BFD) to tens of seconds. Additional <span class="vocab cursor-pointer" onclick="scrollToVocabulary('resilience')">resilience</span> comes from anycast addressing (used by DNS root servers and CDNs), multi-homed <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isp')">ISPs</span>, and MPLS fast-reroute. The internet's decentralized, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('packet')">packet</span>-switched architecture means no single cable, router, or data center is essential to its overall function.</p>
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Deeper Dive</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Now that you understand the basics of why the internet is reliable, let's connect the pieces. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">Redundancy</span> is one of the most important ideas in this chapter. It works together with <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">Route</span> to make the whole system run smoothly.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Think of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('packet')">Packet</span> like a team where every member has a specific job. When one part sends information, another part receives it, checks it, and passes it along. This step-by-step teamwork is what makes technology reliable, even when many devices are involved.
+            </p>
+            <div class="mt-5 p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+              <p class="text-sm font-semibold text-brand-200 mb-2">Key Insight</p>
+              <p class="text-sm text-theme-muted">Understanding how <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">Redundancy</span> and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">Route</span> connect helps you explain why the internet is reliable to a friend using your own words — not just memorizing definitions.</p>
+            </div>
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Advanced</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              At a deeper level, why the internet is reliable involves rules and patterns that engineers use worldwide. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">Redundancy</span> follows standards so different brands and devices can still work together. That is why your phone, school laptop, and game console can all connect to the same network or use the same apps.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">Route</span> does not happen in a straight line. Systems often use backup paths, error checking, and retries so information arrives correctly. When something fails, smart <span class="vocab cursor-pointer" onclick="scrollToVocabulary('packet')">Packet</span> design helps the system recover instead of shutting down completely.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Scientists and engineers keep improving these systems every year — making them faster, safer, and more energy-efficient. The ideas you learn in this chapter are the same building blocks used in real data centers, robots, apps, and websites around the world.
+            </p></div>
+        </section>
+<section class="ch-sec" id="vocabulary" data-n="05">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Vocabulary Table</h2>
+            <div class="mt-6 overflow-x-auto">
+              <table class="vocab-table w-full text-sm">
+                <thead>
+                  <tr>
+                    <th class="text-theme">Term</th>
+                    <th class="text-theme">Definition</th>
+                  </tr>
+                </thead>
+                <tbody class="text-theme-muted">
+                  <tr id="vocab-redundancy"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">Redundancy</span></td><td>Having backup systems or paths available in case the primary one fails</td></tr>
+                  <tr id="vocab-route"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">Route</span></td><td>The path data takes from source to destination across a network</td></tr>
+                  <tr id="vocab-packet"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('packet')">Packet</span></td><td>A unit of data transmitted over a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('packet')">packet</span>-switched network</td></tr>
+                  <tr id="vocab-bgp"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('bgp')">BGP</span></td><td>Border Gateway Protocol &mdash; the protocol that exchanges routing info between ASes</td></tr>
+                  <tr id="vocab-failover"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('failover')">Failover</span></td><td>Automatic switching to a backup system when the primary system fails</td></tr>
+                  <tr id="vocab-latency"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('latency')">Latency</span></td><td>The time it takes for data to travel from source to destination</td></tr>
+                  <tr id="vocab-isp"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('isp')">ISP</span></td><td>Internet Service Provider &mdash; the company that gives you access to the internet</td></tr>
+                  <tr id="vocab-backbone"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('backbone')">Backbone</span></td><td>The core high-capacity network infrastructure that connects major networks</td></tr>
+                  <tr id="vocab-autonomous-system"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('autonomous-system')">Autonomous System</span></td><td>A large network or group of networks under a single administrative control</td></tr>
+                  <tr id="vocab-resilience"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('resilience')">Resilience</span></td><td>The ability of a network to maintain service during failures or disruptions</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="fun-facts" data-n="06">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Fun Facts</h2>
+            <ul class="mt-6 space-y-4">
+              <li class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span><p class="text-theme-muted leading-relaxed text-[14px]">There are over 400 submarine cable systems spanning more than 1.3 million kilometers across the ocean floor &mdash; and most have at least one backup cable nearby.</p></li>
+              <li class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span><p class="text-theme-muted leading-relaxed text-[14px]">When a major cable was cut near Egypt in 2008, internet traffic was automatically rerouted through other cables within minutes, affecting only a small portion of users.</p></li>
+              <li class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span><p class="text-theme-muted leading-relaxed text-[14px]"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('bgp')">BGP</span> routing tables now contain over 900,000 <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">routes</span>, giving the internet an enormous number of possible paths between any two points.</p></li>
+              <li class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 mt-0.5">4</span><p class="text-theme-muted leading-relaxed text-[14px]">Google, Amazon, and Microsoft each have their own private <span class="vocab cursor-pointer" onclick="scrollToVocabulary('backbone')">backbone</span> networks connecting their data centers, so traffic never touches the public internet.</p></li>
+              <li class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 mt-0.5">5</span><p class="text-theme-muted leading-relaxed text-[14px]">The internet was originally designed by the US Department of Defense to survive a nuclear attack &mdash; <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span> was a core requirement from the very beginning.</p></li>
+            </ul>
+          </div>
+        </section>
+<section class="ch-sec" id="misconceptions" data-n="07">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Misconceptions</h2>
+            <div class="mt-6 space-y-5">
+              <div class="p-4 rounded-xl bg-red-500/5 border border-red-500/10"><p class="text-sm font-semibold text-red-400">Misconception: "The internet is one big network."</p><p class="text-xs text-theme-muted mt-1.5">The internet is a network of thousands of independently operated networks (ASes) that voluntarily interconnect. No single company or government runs the entire internet.</p></div>
+              <div class="p-4 rounded-xl bg-red-500/5 border border-red-500/10"><p class="text-sm font-semibold text-red-400">Misconception: "If a cable is cut, the internet goes down for everyone."</p><p class="text-xs text-theme-muted mt-1.5">Because of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span>, traffic is automatically rerouted through alternative paths. A single cable cut rarely causes widespread outages &mdash; only localized slowdowns are common.</p></div>
+              <div class="p-4 rounded-xl bg-red-500/5 border border-red-500/10"><p class="text-sm font-semibold text-red-400">Misconception: "More <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">routes</span> always mean faster internet."</p><p class="text-xs text-theme-muted mt-1.5">Alternative <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">routes</span> may be longer or have higher <span class="vocab cursor-pointer" onclick="scrollToVocabulary('latency')">latency</span>. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">Redundancy</span> is about reliability, not speed. In fact, a backup <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> might be slower but still functional.</p></div>
+              <div class="p-4 rounded-xl bg-red-500/5 border border-red-500/10"><p class="text-sm font-semibold text-red-400">Misconception: "Cloud services are immune to internet failures."</p><p class="text-xs text-theme-muted mt-1.5">Even cloud providers experience outages. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">Redundancy</span> reduces risk but doesn't eliminate it. AWS, Google Cloud, and Azure have all had regional failures despite massive <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span>.</p></div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="knowledge-check" data-n="08">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
+            <div class="mt-6 space-y-6">
+              <div><p class="text-sm font-semibold text-brand-200 mb-2">Multiple Choice</p><ol class="list-decimal pl-5 space-y-3 text-theme-muted text-[14px]">
+                <li>What does <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bgp')">BGP</span> stand for? <span class="block text-xs text-theme-faint mt-1">A) Basic Gateway Protocol &nbsp; B) Border Gateway Protocol &nbsp; C) <span class="vocab cursor-pointer" onclick="scrollToVocabulary('backbone')">Backbone</span> Gateway Protocol &nbsp; D) Broad Global Protocol</span></li>
+                <li>What happens when a router detects that a path has failed? <span class="block text-xs text-theme-faint mt-1">A) The internet stops working &nbsp; B) The router waits for a technician &nbsp; C) It automatically recalculates a new <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> &nbsp; D) It sends a signal to the user</span></li>
+                <li>What is an <span class="vocab cursor-pointer" onclick="scrollToVocabulary('autonomous-system')">Autonomous System</span>? <span class="block text-xs text-theme-faint mt-1">A) A single computer &nbsp; B) A network under one administrative control &nbsp; C) A type of router &nbsp; D) A fiber optic cable</span></li>
+              </ol></div>
+              <div><p class="text-sm font-semibold text-brand-200 mb-2">True or False</p><ol class="list-decimal pl-5 space-y-3 text-theme-muted text-[14px]">
+                <li>The internet has a single master cable that connects all countries. <span class="block text-xs text-theme-faint mt-1">Answer: False</span></li>
+                <li>Redundant <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">routes</span> help the internet keep working when parts of it break. <span class="block text-xs text-theme-faint mt-1">Answer: True</span></li>
+              </ol></div>
+              <div><p class="text-sm font-semibold text-brand-200 mb-2">Matching</p><p class="text-theme-muted text-[14px]">Match each term to its description:<br>1. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bgp')">BGP</span> &mdash; <span class="text-theme-faint">Routing protocol for the internet</span><br>2. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isp')">ISP</span> &mdash; <span class="text-theme-faint">Company that provides internet access</span><br>3. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('failover')">Failover</span> &mdash; <span class="text-theme-faint">Automatic switch to backup</span><br>4. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('latency')">Latency</span> &mdash; <span class="text-theme-faint">Delay in data transmission</span></p></div>
+              <div><p class="text-sm font-semibold text-brand-200 mb-2">Fill in the Blanks</p><ol class="list-decimal pl-5 space-y-3 text-theme-muted text-[14px]">
+                <li>________ is the ability of a network to maintain service during failures. <span class="block text-xs text-theme-faint mt-1">Answer: <span class="vocab cursor-pointer" onclick="scrollToVocabulary('resilience')">Resilience</span></span></li>
+                <li>________ are large networks under a single administrative control that exchange routing information. <span class="block text-xs text-theme-faint mt-1">Answer: <span class="vocab cursor-pointer" onclick="scrollToVocabulary('autonomous-system')">Autonomous Systems</span></span></li>
+              </ol></div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="critical-thinking" data-n="09">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Critical Thinking</h2>
+            <ol class="mt-6 space-y-4 list-decimal pl-5">
+              <li class="text-theme-muted leading-relaxed text-[14px]"><span class="font-medium text-theme">If <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span> makes the internet reliable, why do internet outages still happen?</span><br>Consider what kinds of failures <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span> cannot protect against, and whether there's a limit to how much <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span> is practical.</li>
+              <li class="text-theme-muted leading-relaxed text-[14px]"><span class="font-medium text-theme">Would you design a city's road system the same way the internet's routing is designed? Why or why not?</span><br>Think about traffic congestion, alternative <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">routes</span>, and how <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span> affects both reliability and complexity.</li>
+              <li class="text-theme-muted leading-relaxed text-[14px]"><span class="font-medium text-theme">Some countries have laws requiring internet companies to store data locally. How might this affect <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span> and internet <span class="vocab cursor-pointer" onclick="scrollToVocabulary('resilience')">resilience</span>?</span><br>Consider how data localization affects the number of available paths and the internet's global interconnectedness.</li>
+            </ol>
+          </div>
+        </section>
+<section class="ch-sec" id="mini-projects" data-n="10">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Mini Projects</h2>
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10"><p class="text-sm font-semibold text-brand-200">Project 1: <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">Redundancy</span> Map</p><p class="text-xs text-theme-muted mt-2">Research the submarine cable map (visit <code class="text-brand-300">submarinecablemap.com</code>) and choose a region (e.g., the Atlantic). Identify three different cables that connect the same two continents. Draw a simple map showing each cable's landing points and write a paragraph explaining how these cables provide <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span>.</p></div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10"><p class="text-sm font-semibold text-brand-200">Project 2: <span class="vocab cursor-pointer" onclick="scrollToVocabulary('failover')">Failover</span> Simulation</p><p class="text-xs text-theme-muted mt-2">Draw a network diagram with at least 6 routers arranged in a mesh. Label a source and a destination. Use a marker to simulate a failure on the primary path &mdash; draw an X through a router or connection. Then trace at least two alternative paths the data could take. Label each path with the number of hops and estimate which would be fastest.</p></div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="teacher-notes" data-n="11">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Teacher Notes</h2>
+            <div class="mt-6 space-y-4">
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10"><p class="text-sm font-semibold text-brand-200">Learning Objectives</p><p class="text-xs text-theme-muted mt-1.5">Students should be able to define <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span>, explain why the internet can survive failures, name the protocol used for inter-network routing (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('bgp')">BGP</span>), and describe at least two real-world examples of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span> at different network layers.</p></div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10"><p class="text-sm font-semibold text-brand-200">Discussion Prompts</p><p class="text-xs text-theme-muted mt-1.5">Ask students: "Have you ever experienced an internet outage? What do you think caused it?" Discuss how <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span> affects our daily dependence on the internet. Compare to other redundant systems: backup generators, spare tires, duplicate keys.</p></div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10"><p class="text-sm font-semibold text-brand-200">Extended Activity</p><p class="text-xs text-theme-muted mt-1.5">Organize the class into groups representing different ASes. Give each group a few paper <span class="vocab cursor-pointer" onclick="scrollToVocabulary('packet')">packets</span>. Have them physically pass <span class="vocab cursor-pointer" onclick="scrollToVocabulary('packet')">packets</span> between groups along designated <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">routes</span>. Introduce a failure (remove a group or connection) and observe how groups adapt and find new paths.</p></div>
+            </div>
+          </div>
+        </section>
+<nav class="pager" aria-label="Chapter navigation">
+    <a class="pg pg-prev" href="chapter-11-the-journey-of-a-webpage.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><i>Previous</i><b>The Journey of a Webpage</b></span></a>
+    <a class="pg pg-next" href="chapter-13-cloud-computing.html" data-complete="m1c12"><span><i>Next</i><b>Cloud Computing</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  </article>
+</div>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="foot-top">
+      <a class="foot-word" href="../../../../index.html"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span>Consica Labs</a>
+      <a class="btn btn-foot" href="mailto:info@consicalabs.com"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>info@consicalabs.com</a>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Products</h4><a href="../../../../products/academy.html">Consica Academy</a><a href="../../../../products/ai-systems.html">AI Systems</a><a href="../../../../products/lms.html">LMS Platforms</a><a href="../../../../products/school-systems.html">School Systems</a><a href="../../../../products/saas-tools.html">SaaS Tools</a><a href="../../../../products/enterprise.html">Enterprise Software</a></div>
+      <div><h4>Academy</h4><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><a href="../../../../products/courses/builder-pack.html">Builder Pack</a><a href="../../../../tools/index.html">Tools</a><a href="../../../../services.html">Services</a></div>
+      <div><h4>Company</h4><a href="../../../../about.html">About</a><a href="../../../../team.html">Team</a><a href="../../../../lab.html">Innovation Lab</a><a href="../../../../careers.html">Careers</a><a href="../../../../contact.html">Contact</a></div>
+      <div><h4>Legal</h4><a href="../../../../terms-and-conditions.html">Terms and Conditions</a><a href="../../../../privacy.html">Privacy</a></div>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 Consica Labs</span><span>Shivasatakshi, Nepal</span></div>
+  </div>
+</footer>
+<script src="../../../../shared/lab/js/lab.js" defer></script>
+<script src="../../../../shared/lab/js/course.js" defer></script>
+</body>
+</html>

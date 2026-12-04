@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8ff">
+<title>Cloud Computing | How Internet Works | Consica Academy</title>
+<meta name="description" content="What "the cloud" really is and why it matters">
+<link rel="canonical" href="https://consicalabs.com/products/courses/lessons/module1/chapter-13-cloud-computing.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module1/chapter-13-cloud-computing.html"><meta property="og:title" content="Cloud Computing | How Internet Works | Consica Academy"><meta property="og:description" content="What "the cloud" really is and why it matters"><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../../assets/icons/favicon.svg" type="image/svg+xml" id="fav">
+<link rel="icon" href="../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('consica-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme',t);r.classList.add(t,'js');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0b1017':'#f5f8ff'})()</script>
+<link rel="stylesheet" href="../../../../shared/lab/css/tokens.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/shapes.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/base.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/components.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/utilities.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/legacy.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/course.css">
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl-mark" viewBox="86 70 1395 1428"><path fill="currentColor" fill-rule="evenodd" d="M868 73.3A714 714 0 1 0 800 1498H1481V1193H800A409 409 0 1 1 868 380.7Z M868 587.4V657A479 479 0 0 0 953 926A208 208 0 1 1 868 587.4Z M931 73H1218V657A129 127 0 0 0 1347 784H1481V1071H1347A416 414 0 0 1 931 657Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="brand" href="../../../../index.html" aria-label="Consica Labs home"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span><span class="brand-name">Consica Labs</span></a>
+    <nav class="bar-nav" aria-label="Primary">
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-products">Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <a class="bar-link is-on" href="../../../../products/academy.html" aria-current="page">Academy</a>
+      <a class="bar-link" href="../../../../services.html">Services</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-company">Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+    </nav>
+    <div class="bar-end">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn btn-sm bar-cta" href="../../../../contact.html">Contact us</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <i class="bar-prog" aria-hidden="true"></i>
+  <div class="mega" id="mm-products" hidden>
+    <div class="mega-in">
+      <div class="mm-grid"><a class="mm-row" href="../../../../products/academy.html">
+        <span class="ico shp shp-cookie t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+        <span class="mm-text"><b>Consica Academy</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/ai-systems.html">
+        <span class="ico shp shp-flower t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+        <span class="mm-text"><b>AI Systems</b><i>Intelligence</i></span></a><a class="mm-row" href="../../../../products/lms.html">
+        <span class="ico shp shp-sunny t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg></span>
+        <span class="mm-text"><b>LMS Platforms</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/school-systems.html">
+        <span class="ico shp shp-clover t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg></span>
+        <span class="mm-text"><b>School Systems</b><i>Education</i></span></a><a class="mm-row" href="../../../../products/saas-tools.html">
+        <span class="ico shp shp-burst t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>
+        <span class="mm-text"><b>SaaS Tools</b><i>SaaS</i></span></a><a class="mm-row" href="../../../../products/enterprise.html">
+        <span class="ico shp shp-pebble t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg></span>
+        <span class="mm-text"><b>Enterprise Software</b><i>Enterprise</i></span></a></div>
+      <aside class="mm-feature">
+        <h3>Consica Academy</h3>
+        <div class="mm-chips">
+          <a class="chip" href="../../../../products/courses/explorer-pack.html">Explorer Pack</a>
+          <a class="chip" href="../../../../products/courses/builder-pack.html">Builder Pack</a>
+          <a class="chip" href="../../../../tools/index.html">Tools</a>
+        </div>
+        <a class="btn btn-sm mm-all" href="../../../../products/index.html">All products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </aside>
+    </div>
+  </div>
+  <div class="mega mega-sm" id="mm-company" hidden>
+    <div class="mega-in"><div class="mm-grid mm-grid-sm"><a class="mm-row" href="../../../../about.html">
+        <span class="ico shp shp-sunny t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <span class="mm-text"><b>About</b></span></a><a class="mm-row" href="../../../../team.html">
+        <span class="ico shp shp-clover t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span>
+        <span class="mm-text"><b>Team</b></span></a><a class="mm-row" href="../../../../lab.html">
+        <span class="ico shp shp-burst t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+        <span class="mm-text"><b>Innovation Lab</b></span></a><a class="mm-row" href="../../../../careers.html">
+        <span class="ico shp shp-pebble t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span>
+        <span class="mm-text"><b>Careers</b></span></a><a class="mm-row" href="../../../../contact.html">
+        <span class="ico shp shp-cookie t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></span>
+        <span class="mm-text"><b>Contact</b></span></a></div></div>
+  </div>
+</header>
+<div class="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-body">
+    <details class="sh-group"><summary>Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../products/academy.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>Consica Academy</span></a><a class="sh-link" href="../../../../products/ai-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>AI Systems</span></a><a class="sh-link" href="../../../../products/lms.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg><span>LMS Platforms</span></a><a class="sh-link" href="../../../../products/school-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg><span>School Systems</span></a><a class="sh-link" href="../../../../products/saas-tools.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>SaaS Tools</span></a><a class="sh-link" href="../../../../products/enterprise.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg><span>Enterprise Software</span></a><a class="sh-link" href="../../../../products/index.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>All products</span></a></div>
+    </details>
+    <a class="sh-top" href="../../../../products/academy.html">Academy</a>
+    <a class="sh-top" href="../../../../services.html">Services</a>
+    <details class="sh-group"><summary>Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../about.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>About</span></a><a class="sh-link" href="../../../../team.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Team</span></a><a class="sh-link" href="../../../../lab.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg><span>Innovation Lab</span></a><a class="sh-link" href="../../../../careers.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span>Careers</span></a><a class="sh-link" href="../../../../contact.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><span>Contact</span></a></div>
+    </details>
+  </div>
+  <div class="sheet-foot"><a class="btn sf-cta" href="../../../../contact.html">Contact us <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button><button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button></div></div></div>
+<main id="main" class="lesson reader">
+<header class="chero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../products/academy.html">Academy</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="how-computer-works.html">Module 01</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span aria-current="page">Chapter 13</span></nav>
+  <div class="chero-card tn-azure">
+    <div class="chero-text">
+      <span class="chip">Chapter 13 of 14</span>
+      <h1 class="display">Cloud Computing</h1>
+      <p class="lede">What "the cloud" really is and why it matters</p>
+      <div class="btn-pair"><a class="btn" href="diagrams/diagram-13-cloud-computing/index.html">Open diagram <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-tonal" href="#knowledge-check">Take the quiz</a></div>
+    </div>
+    <div class="stats stats-in"><div class="stat"><b>11</b><span>Sections</span></div><div class="stat"><b>10</b><span>Terms</span></div><div class="stat"><b>0</b><span>Questions</span></div></div>
+  </div>
+</div></header>
+<div class="wrap ch-grid">
+  <aside class="ch-aside" aria-label="Chapter tools">
+    <details class="ch-box" open><summary>On this page <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc"><li><a href="#examples" data-spy="examples"><span>01</span>Everyday Cloud Examples</a></li><li><a href="#why-cloud" data-spy="why-cloud"><span>02</span>Why Use the Cloud?</a></li><li><a href="#interactive-diagram" data-spy="interactive-diagram"><span>03</span>Interactive Diagram</a></li><li><a href="#introduction" data-spy="introduction"><span>04</span>Introduction</a></li><li><a href="#vocabulary" data-spy="vocabulary"><span>05</span>Cloud Computing Vocabulary</a></li><li><a href="#fun-facts" data-spy="fun-facts"><span>06</span>Fun Facts</a></li><li><a href="#misconceptions" data-spy="misconceptions"><span>07</span>Common Misconceptions</a></li><li><a href="#knowledge-check" data-spy="knowledge-check"><span>08</span>Knowledge Check</a></li><li><a href="#critical-thinking" data-spy="critical-thinking"><span>09</span>Critical Thinking</a></li><li><a href="#mini-projects" data-spy="mini-projects"><span>10</span>Mini Projects</a></li><li><a href="#teacher-notes" data-spy="teacher-notes"><span>11</span>Teacher Notes</a></li></ol></details>
+    <details class="ch-box ch-box-mod"><summary>Module 01 <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc toc-ch"><li><a href="chapter-1-what-is-the-internet.html" data-ch="m1c1"><span>01</span>What Is the Internet?<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-how-devices-connect.html" data-ch="m1c2"><span>02</span>How Devices Connect<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-what-happens-when-you-open-a-website.html" data-ch="m1c3"><span>03</span>What Happens When You Open a Website<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-understanding-servers.html" data-ch="m1c4"><span>04</span>Understanding Servers<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-packets.html" data-ch="m1c5"><span>05</span>Packets<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-ip-addresses.html" data-ch="m1c6"><span>06</span>IP Addresses<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-dns.html" data-ch="m1c7"><span>07</span>DNS<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-routers-and-data-paths.html" data-ch="m1c8"><span>08</span>Routers and Data Paths<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-undersea-internet-cables.html" data-ch="m1c9"><span>09</span>Undersea Internet Cables<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-data-centers.html" data-ch="m1c10"><span>10</span>Data Centers<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-the-journey-of-a-webpage.html" data-ch="m1c11"><span>11</span>The Journey of a Webpage<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-why-the-internet-is-reliable.html" data-ch="m1c12"><span>12</span>Why the Internet Is Reliable<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-cloud-computing.html" aria-current="page" data-ch="m1c13"><span>13</span>Cloud Computing<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-internet-safety-basics.html" data-ch="m1c14"><span>14</span>Internet Safety Basics<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
+    <button class="btn btn-tonal btn-sm ch-done" type="button" data-mark="m1c13"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
+  </aside>
+  <article class="ch-body" data-chapter="m1c13">
+<section class="ch-sec" id="examples" data-n="01">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Everyday Cloud Examples</h2>
+            <div class="mt-6 space-y-4">
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <h3 class="text-base font-semibold text-brand-200">Google Drive</h3>
+                <p class="text-sm text-theme-faint mt-1">Your documents and photos are stored on Google's servers, not on your laptop. You can access them from any device.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <h3 class="text-base font-semibold text-brand-200">Microsoft OneDrive</h3>
+                <p class="text-sm text-theme-faint mt-1">Saves your files to Microsoft's cloud so they are backed up and available anywhere.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <h3 class="text-base font-semibold text-brand-200">YouTube &amp; Netflix</h3>
+                <p class="text-sm text-theme-faint mt-1">Videos are stored on cloud servers and streamed to your device when you press play.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="why-cloud" data-n="02">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Why Use the Cloud?</h2>
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10 text-center">
+                <p class="text-sm font-semibold text-brand-200">Access anywhere</p>
+                <p class="text-xs text-theme-faint mt-1">From school, home, or a friend's phone</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10 text-center">
+                <p class="text-sm font-semibold text-brand-200">No storage limits</p>
+                <p class="text-xs text-theme-faint mt-1">The cloud provider manages the hardware</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10 text-center">
+                <p class="text-sm font-semibold text-brand-200">Automatic backups</p>
+                <p class="text-xs text-theme-faint mt-1">Your data is safe even if your device breaks</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10 text-center">
+                <p class="text-sm font-semibold text-brand-200">Always updated</p>
+                <p class="text-xs text-theme-faint mt-1">Services update on the server side</p>
+              </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram" data-n="03">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see cloud computing in action.</p>
+            <a href="diagrams/diagram-13-cloud-computing/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4">
+              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="text-theme-muted leading-relaxed text-[14px] lg:text-base mt-4">Imagine a simple diagram: You (your device) connect to the internet, which connects to a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('data-center')">data center</span>. Inside the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('data-center')">data center</span> are rows of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">servers</span>. Your files are stored across multiple <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">servers</span> so if one fails, another takes over. This is called <strong class="text-brand-200">redundancy</strong>. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> isn't one computer — it's thousands working together.</p>
+            <div class="mt-4 p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10 text-center">
+            <p class="text-sm text-brand-200 font-medium">[Device] → [Internet] → [<span class="vocab cursor-pointer" onclick="scrollToVocabulary('data-center')">Data Center</span>] → [<span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">Servers</span>] → [Your Data]</p>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="introduction" data-n="04">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="text-theme-muted leading-relaxed text-[14px] lg:text-base mt-4">Imagine being able to access all your files, photos, and apps from any device anywhere in the world — without carrying a USB drive or external hard disk. That's the power of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> computing. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> has changed how we work, learn, and play. In this chapter, you'll discover what the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> really is, how it works, and why it matters in everyday life.</p>
+          </div>
+        </section>
+<section class="ch-sec" id="vocabulary" data-n="05">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Cloud Computing Vocabulary</h2>
+            <div class="mt-6 overflow-x-auto">
+              <table class="vocab-table w-full text-sm">
+                <thead>
+                  <tr>
+                    <th class="text-theme">Term</th>
+                    <th class="text-theme">Definition</th>
+                  </tr>
+                </thead>
+                <tbody class="text-theme-muted">
+                  <tr id="vocab-cloud"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">Cloud</span></td><td>Remote <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">servers</span> accessed over the internet for storage and processing</td></tr>
+                  <tr id="vocab-data-center"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('data-center')">Data Center</span></td><td>A facility that houses computer systems and associated components</td></tr>
+                  <tr id="vocab-server"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">Server</span></td><td>A powerful computer that provides data or services to other computers</td></tr>
+                  <tr id="vocab-saas"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('saas')">SaaS</span></td><td>Software as a Service — apps you use over the internet without installing</td></tr>
+                  <tr id="vocab-iaas"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('iaas')">IaaS</span></td><td>Infrastructure as a Service — virtual <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">servers</span> and storage you rent</td></tr>
+                  <tr id="vocab-paas"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('paas')">PaaS</span></td><td>Platform as a Service — a platform to build and deploy apps</td></tr>
+                  <tr id="vocab-scalability"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('scalability')">Scalability</span></td><td>The ability to grow or shrink resources on demand</td></tr>
+                  <tr id="vocab-virtualization"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('virtualization')">Virtualization</span></td><td>Running multiple virtual machines on a single physical <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">server</span></td></tr>
+                  <tr id="vocab-bandwidth"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('bandwidth')">Bandwidth</span></td><td>The maximum data transfer rate of a network</td></tr>
+                  <tr id="vocab-latency"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('latency')">Latency</span></td><td>The delay before data begins to transfer after a request</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="fun-facts" data-n="06">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Fun Facts</h2>
+            <ul class="mt-6 space-y-3 text-sm lg:text-base text-theme-muted list-disc pl-5">
+              <li>More than 60% of all corporate data is stored in the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span>.</li>
+              <li>The term "<span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span>" came from early network diagrams that used a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> symbol to represent the internet.</li>
+              <li>A single <span class="vocab cursor-pointer" onclick="scrollToVocabulary('data-center')">data center</span> can use as much electricity as a small town.</li>
+              <li>Netflix uses AWS to stream videos to over 200 million subscribers worldwide.</li>
+              <li>You can rent supercomputers in the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> for just a few dollars per hour.</li>
+            </ul>
+          </div>
+        </section>
+<section class="ch-sec" id="misconceptions" data-n="07">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Common Misconceptions</h2>
+            <div class="mt-6 space-y-4">
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200">"The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> is a single place."</p>
+                <p class="text-xs text-theme-faint mt-1">The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> is a network of millions of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">servers</span> distributed worldwide.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200">"<span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">Cloud</span> storage is not secure."</p>
+                <p class="text-xs text-theme-faint mt-1"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">Cloud</span> providers use encryption, multi-factor auth, and strict security protocols — often more secure than personal devices.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200">"The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> is free."</p>
+                <p class="text-xs text-theme-faint mt-1">Basic tiers may be free, but storage and computing power are paid services at scale.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200">"The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> uses real <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">clouds</span> in the sky."</p>
+                <p class="text-xs text-theme-faint mt-1">It's just a metaphor — the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> is a network of physical <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">servers</span> in <span class="vocab cursor-pointer" onclick="scrollToVocabulary('data-center')">data centers</span>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="knowledge-check" data-n="08">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
+            <div class="mt-6 space-y-6">
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200 mb-2">1. (MCQ) What does "the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span>" refer to?</p>
+                <p class="text-xs text-theme-muted">a) Weather satellites  b) Remote <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">servers</span> accessed over the internet  c) A type of antivirus  d) Your computer's hard drive</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200 mb-2">2. (MCQ) Which is an example of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> storage?</p>
+                <p class="text-xs text-theme-muted">a) A USB flash drive  b) Google Drive  c) A DVD  d) A printer</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200 mb-2">3. (MCQ) What does <span class="vocab cursor-pointer" onclick="scrollToVocabulary('saas')">SaaS</span> stand for?</p>
+                <p class="text-xs text-theme-muted">a) Safe as a Service  b) Storage as a Software  c) Software as a Service  d) System as a Solution</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200 mb-2">4. (T/F) <span class="vocab cursor-pointer" onclick="scrollToVocabulary('data-center')">Data centers</span> consume very little electricity.</p>
+                <p class="text-xs text-theme-muted">True / False</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200 mb-2">5. (T/F) <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">Cloud</span> services are always free to use.</p>
+                <p class="text-xs text-theme-muted">True / False</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200 mb-2">6. (Match) Connect each term to its description:</p>
+                <p class="text-xs text-theme-muted"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('iaas')">IaaS</span> → (Virtual <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">servers</span> and storage you rent)<br><span class="vocab cursor-pointer" onclick="scrollToVocabulary('saas')">SaaS</span> → (Software you use over the internet)<br><span class="vocab cursor-pointer" onclick="scrollToVocabulary('paas')">PaaS</span> → (Platform to build and deploy apps)</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200 mb-2">7. (Fill-in) The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> is a network of ________ that store and process data.</p>
+                <p class="text-xs text-theme-muted">Answer: remote <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">servers</span></p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200 mb-2">8. (Fill-in) ________ allows the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> to run multiple virtual systems on one physical machine.</p>
+                <p class="text-xs text-theme-muted">Answer: <span class="vocab cursor-pointer" onclick="scrollToVocabulary('virtualization')">Virtualization</span></p>
+              </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="critical-thinking" data-n="09">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Critical Thinking</h2>
+            <div class="mt-6 space-y-4">
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200">Question 1</p>
+                <p class="text-xs text-theme-faint mt-1">Why might a company choose <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">servers</span> instead of buying its own physical <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">servers</span>? What are the trade-offs?</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200">Question 2</p>
+                <p class="text-xs text-theme-faint mt-1">If the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> stores data in another country, which country's laws apply? Should it matter?</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200">Question 3</p>
+                <p class="text-xs text-theme-faint mt-1">How would your school change if all its files and software moved entirely to the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span>?</p>
+              </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="mini-projects" data-n="10">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Mini Projects</h2>
+            <div class="mt-6 space-y-4">
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200">Project 1: <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">Cloud</span> Service Comparison</p>
+                <p class="text-xs text-theme-faint mt-1">Research three <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> storage providers (Google Drive, iCloud, Dropbox). Compare their free storage limits, features, and security. Create a chart and share your recommendation.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+                <p class="text-sm font-semibold text-brand-200">Project 2: My <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">Cloud</span> Diagram</p>
+                <p class="text-xs text-theme-faint mt-1">Draw a diagram showing how data moves from your device to the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> and back. Label each step: device, internet, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('data-center')">data center</span>, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">server</span>, storage. Add arrows and color-code each stage.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="teacher-notes" data-n="11">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Teacher Notes</h2>
+            <div class="mt-6 space-y-3 text-sm lg:text-base text-theme-muted">
+              <p><strong class="text-brand-200">Learning Objectives:</strong> Understand the concept of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> computing, identify real-world <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> services, and explain the benefits and risks of using the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span>.</p>
+              <p><strong class="text-brand-200">Discussion Prompts:</strong> Ask students: "What <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> services do you use daily?" and "What happens if a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> provider goes offline?"</p>
+              <p><strong class="text-brand-200">Extensions:</strong> Invite a guest speaker from IT or <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cloud')">cloud</span> operations. Use Google Classroom or a shared doc to demonstrate real-time collaboration.</p>
+              <p><strong class="text-brand-200">Assessment:</strong> Use the knowledge check as a quiz. Review mini projects for understanding. Look for accurate use of terms like <span class="vocab cursor-pointer" onclick="scrollToVocabulary('server')">server</span>, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('data-center')">data center</span>, and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('virtualization')">virtualization</span>.</p>
+            </div>
+          </div>
+        </section>
+<nav class="pager" aria-label="Chapter navigation">
+    <a class="pg pg-prev" href="chapter-12-why-the-internet-is-reliable.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><i>Previous</i><b>Why the Internet Is Reliable</b></span></a>
+    <a class="pg pg-next" href="chapter-14-internet-safety-basics.html" data-complete="m1c13"><span><i>Next</i><b>Internet Safety Basics</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  </article>
+</div>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="foot-top">
+      <a class="foot-word" href="../../../../index.html"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span>Consica Labs</a>
+      <a class="btn btn-foot" href="mailto:info@consicalabs.com"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>info@consicalabs.com</a>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Products</h4><a href="../../../../products/academy.html">Consica Academy</a><a href="../../../../products/ai-systems.html">AI Systems</a><a href="../../../../products/lms.html">LMS Platforms</a><a href="../../../../products/school-systems.html">School Systems</a><a href="../../../../products/saas-tools.html">SaaS Tools</a><a href="../../../../products/enterprise.html">Enterprise Software</a></div>
+      <div><h4>Academy</h4><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><a href="../../../../products/courses/builder-pack.html">Builder Pack</a><a href="../../../../tools/index.html">Tools</a><a href="../../../../services.html">Services</a></div>
+      <div><h4>Company</h4><a href="../../../../about.html">About</a><a href="../../../../team.html">Team</a><a href="../../../../lab.html">Innovation Lab</a><a href="../../../../careers.html">Careers</a><a href="../../../../contact.html">Contact</a></div>
+      <div><h4>Legal</h4><a href="../../../../terms-and-conditions.html">Terms and Conditions</a><a href="../../../../privacy.html">Privacy</a></div>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 Consica Labs</span><span>Shivasatakshi, Nepal</span></div>
+  </div>
+</footer>
+<script src="../../../../shared/lab/js/lab.js" defer></script>
+<script src="../../../../shared/lab/js/course.js" defer></script>
+</body>
+</html>

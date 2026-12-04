@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8ff">
+<title>Registers | CPU Components | Consica Academy</title>
+<meta name="description" content="The CPU's fastest memory">
+<link rel="canonical" href="https://consicalabs.com/products/courses/lessons/module4/chapter-5-registers.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module4/chapter-5-registers.html"><meta property="og:title" content="Registers | CPU Components | Consica Academy"><meta property="og:description" content="The CPU's fastest memory"><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../../assets/icons/favicon.svg" type="image/svg+xml" id="fav">
+<link rel="icon" href="../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('consica-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme',t);r.classList.add(t,'js');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0b1017':'#f5f8ff'})()</script>
+<link rel="stylesheet" href="../../../../shared/lab/css/tokens.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/shapes.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/base.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/components.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/utilities.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/legacy.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/course.css">
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl-mark" viewBox="86 70 1395 1428"><path fill="currentColor" fill-rule="evenodd" d="M868 73.3A714 714 0 1 0 800 1498H1481V1193H800A409 409 0 1 1 868 380.7Z M868 587.4V657A479 479 0 0 0 953 926A208 208 0 1 1 868 587.4Z M931 73H1218V657A129 127 0 0 0 1347 784H1481V1071H1347A416 414 0 0 1 931 657Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="brand" href="../../../../index.html" aria-label="Consica Labs home"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span><span class="brand-name">Consica Labs</span></a>
+    <nav class="bar-nav" aria-label="Primary">
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-products">Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <a class="bar-link is-on" href="../../../../products/academy.html" aria-current="page">Academy</a>
+      <a class="bar-link" href="../../../../services.html">Services</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-company">Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+    </nav>
+    <div class="bar-end">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn btn-sm bar-cta" href="../../../../contact.html">Contact us</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <i class="bar-prog" aria-hidden="true"></i>
+  <div class="mega" id="mm-products" hidden>
+    <div class="mega-in">
+      <div class="mm-grid"><a class="mm-row" href="../../../../products/academy.html">
+        <span class="ico shp shp-cookie t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+        <span class="mm-text"><b>Consica Academy</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/ai-systems.html">
+        <span class="ico shp shp-flower t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+        <span class="mm-text"><b>AI Systems</b><i>Intelligence</i></span></a><a class="mm-row" href="../../../../products/lms.html">
+        <span class="ico shp shp-sunny t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg></span>
+        <span class="mm-text"><b>LMS Platforms</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/school-systems.html">
+        <span class="ico shp shp-clover t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg></span>
+        <span class="mm-text"><b>School Systems</b><i>Education</i></span></a><a class="mm-row" href="../../../../products/saas-tools.html">
+        <span class="ico shp shp-burst t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>
+        <span class="mm-text"><b>SaaS Tools</b><i>SaaS</i></span></a><a class="mm-row" href="../../../../products/enterprise.html">
+        <span class="ico shp shp-pebble t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg></span>
+        <span class="mm-text"><b>Enterprise Software</b><i>Enterprise</i></span></a></div>
+      <aside class="mm-feature">
+        <h3>Consica Academy</h3>
+        <div class="mm-chips">
+          <a class="chip" href="../../../../products/courses/explorer-pack.html">Explorer Pack</a>
+          <a class="chip" href="../../../../products/courses/builder-pack.html">Builder Pack</a>
+          <a class="chip" href="../../../../tools/index.html">Tools</a>
+        </div>
+        <a class="btn btn-sm mm-all" href="../../../../products/index.html">All products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </aside>
+    </div>
+  </div>
+  <div class="mega mega-sm" id="mm-company" hidden>
+    <div class="mega-in"><div class="mm-grid mm-grid-sm"><a class="mm-row" href="../../../../about.html">
+        <span class="ico shp shp-sunny t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <span class="mm-text"><b>About</b></span></a><a class="mm-row" href="../../../../team.html">
+        <span class="ico shp shp-clover t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span>
+        <span class="mm-text"><b>Team</b></span></a><a class="mm-row" href="../../../../lab.html">
+        <span class="ico shp shp-burst t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+        <span class="mm-text"><b>Innovation Lab</b></span></a><a class="mm-row" href="../../../../careers.html">
+        <span class="ico shp shp-pebble t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span>
+        <span class="mm-text"><b>Careers</b></span></a><a class="mm-row" href="../../../../contact.html">
+        <span class="ico shp shp-cookie t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></span>
+        <span class="mm-text"><b>Contact</b></span></a></div></div>
+  </div>
+</header>
+<div class="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-body">
+    <details class="sh-group"><summary>Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../products/academy.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>Consica Academy</span></a><a class="sh-link" href="../../../../products/ai-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>AI Systems</span></a><a class="sh-link" href="../../../../products/lms.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg><span>LMS Platforms</span></a><a class="sh-link" href="../../../../products/school-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg><span>School Systems</span></a><a class="sh-link" href="../../../../products/saas-tools.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>SaaS Tools</span></a><a class="sh-link" href="../../../../products/enterprise.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg><span>Enterprise Software</span></a><a class="sh-link" href="../../../../products/index.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>All products</span></a></div>
+    </details>
+    <a class="sh-top" href="../../../../products/academy.html">Academy</a>
+    <a class="sh-top" href="../../../../services.html">Services</a>
+    <details class="sh-group"><summary>Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../about.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>About</span></a><a class="sh-link" href="../../../../team.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Team</span></a><a class="sh-link" href="../../../../lab.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg><span>Innovation Lab</span></a><a class="sh-link" href="../../../../careers.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span>Careers</span></a><a class="sh-link" href="../../../../contact.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><span>Contact</span></a></div>
+    </details>
+  </div>
+  <div class="sheet-foot"><a class="btn sf-cta" href="../../../../contact.html">Contact us <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button><button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button></div></div></div>
+<main id="main" class="lesson reader">
+<header class="chero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../products/academy.html">Academy</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="cpu-components.html">Module 04</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span aria-current="page">Chapter 05</span></nav>
+  <div class="chero-card tn-cobalt">
+    <div class="chero-text">
+      <span class="chip">Chapter 5 of 14</span>
+      <h1 class="display">Registers</h1>
+      <p class="lede">The CPU's fastest memory</p>
+      <div class="btn-pair"><a class="btn" href="diagrams/diagram-05-registers/index.html">Open diagram <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-tonal" href="#knowledge-check">Take the quiz</a></div>
+    </div>
+    <div class="stats stats-in"><div class="stat"><b>6</b><span>Sections</span></div><div class="stat"><b>10</b><span>Terms</span></div><div class="stat"><b>3</b><span>Questions</span></div></div>
+  </div>
+</div></header>
+<div class="wrap ch-grid">
+  <aside class="ch-aside" aria-label="Chapter tools">
+    <details class="ch-box" open><summary>On this page <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc"><li><a href="#introduction" data-spy="introduction"><span>01</span>Introduction</a></li><li><a href="#how-it-works" data-spy="how-it-works"><span>02</span>How It Works</a></li><li><a href="#vocabulary" data-spy="vocabulary"><span>03</span>Vocabulary Table</a></li><li><a href="#fun-facts" data-spy="fun-facts"><span>04</span>Fun Facts</a></li><li><a href="#interactive-diagram" data-spy="interactive-diagram"><span>05</span>Interactive Diagram</a></li><li><a href="#knowledge-check" data-spy="knowledge-check"><span>06</span>Knowledge Check</a></li></ol></details>
+    <details class="ch-box ch-box-mod"><summary>Module 04 <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc toc-ch"><li><a href="chapter-1-what-is-a-cpu.html" data-ch="m4c1"><span>01</span>What Is a CPU?<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-cpu-architecture.html" data-ch="m4c2"><span>02</span>CPU Architecture<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-the-control-unit.html" data-ch="m4c3"><span>03</span>The Control Unit<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-the-alu.html" data-ch="m4c4"><span>04</span>The ALU<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-registers.html" aria-current="page" data-ch="m4c5"><span>05</span>Registers<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-cpu-cache.html" data-ch="m4c6"><span>06</span>CPU Cache<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-clock-speed.html" data-ch="m4c7"><span>07</span>Clock Speed &amp; Cycles<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-instruction-cycle.html" data-ch="m4c8"><span>08</span>The Instruction Cycle<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-pipelining.html" data-ch="m4c9"><span>09</span>Pipelining<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-cores-and-threads.html" data-ch="m4c10"><span>10</span>Cores &amp; Threads<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-instruction-sets.html" data-ch="m4c11"><span>11</span>Instruction Sets<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-cpu-performance.html" data-ch="m4c12"><span>12</span>CPU Performance<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-heat-and-power.html" data-ch="m4c13"><span>13</span>Heat, Power &amp; Cooling<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-future-of-cpus.html" data-ch="m4c14"><span>14</span>Future of CPUs<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
+    <button class="btn btn-tonal btn-sm ch-done" type="button" data-mark="m4c5"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
+  </aside>
+  <article class="ch-body" data-chapter="m4c5">
+<section class="ch-sec" id="introduction" data-n="01">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Inside every CPU, right next to the ALU and Control Unit, sit tiny storage locations called <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span>. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">Registers</span> are the fastest form of memory in a computer system — even faster than the L1 cache. They are built directly into the CPU's execution core and can be read or written in a single clock cycle.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Every instruction the CPU executes involves <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> in some way. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">Registers</span> hold the operands for arithmetic operations, store the results of calculations, keep track of the next instruction to execute, and hold the CPU's current status. Without <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span>, the CPU would have to access main memory (RAM) for every single operation, which would be hundreds of times slower.
+            </p>
+          </div>
+        </section>
+<section class="ch-sec" id="how-it-works" data-n="02">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              A <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> is a group of flip-flops, each storing one bit of data. If a CPU has 64-bit <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> (as all modern x86 and ARM CPUs do), each <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> consists of 64 flip-flops arranged in parallel. The <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('register-file')">register file</span></span> is a collection of all general-purpose <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> in the CPU, organized as a small, ultra-fast array that can be accessed in parallel by different execution units.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Different <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> serve different purposes. The <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('accumulator')">Accumulator</span></span> (often called RAX in x86) is the primary <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> used for arithmetic and logic operations. The <span class="text-brand-200">Program Counter</span> (PC, also called RIP in x86) holds the memory address of the next instruction to execute. The <span class="text-brand-200">Memory Address <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">Register</span></span> (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('mar')">MAR</span>) holds the address being accessed in memory, while the <span class="text-brand-200">Memory Data <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">Register</span></span> (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('mdr')">MDR</span>) holds the actual data being read from or written to memory.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              The <span class="text-brand-200">Stack <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">Register</span></span> (SP, Stack Pointer) points to the top of the call stack in memory, which stores function return addresses and local variables. The <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('flag-register')">Flag Register</span></span> (also called the Status <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">Register</span> or FLAGS) stores the condition flags set by ALU operations — zero, carry, overflow, sign, and parity flags that control conditional branching.
+            </p>
+
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10 analogy-card">
+              <p class="text-sm font-semibold text-brand-200 mb-3">Household Object Analogy</p>
+              <p class="text-sm text-theme-muted">Imagine you are cooking at a kitchen counter. The recipes and ingredients are stored in the pantry (main memory — RAM). But you don't run to the pantry every time you need something — you keep the most frequently used ingredients and tools right on the counter (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span>). The salt, pepper, and olive oil are your general-purpose <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span>. The measuring cup you just filled is the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('accumulator')">accumulator</span>. The recipe page you're reading is the instruction <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span>. Your sticky note with the next step marked is the program counter. Having everything at arm's reach (<span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span>) makes cooking much faster than walking to the pantry (RAM) every few seconds.</p>
+            </div>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Deeper Dive</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              The number and types of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> vary by architecture. x86-64 processors have 16 general-purpose <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> (RAX, RBX, RCX, RDX, RSI, RDI, RBP, RSP, and R8 through R15), each 64 bits wide. ARM64 (AArch64) processors have 31 general-purpose <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> (X0 through X30). These <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> can also be accessed in narrower forms — for example, the lower 32 bits of RAX are called EAX, the lower 16 bits are AX, and the lower 8 bits are AL.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Most instructions use <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> as operands. For example, an ADD instruction in x86 might look like <code class="text-brand-200 bg-brand-500/10 px-1 rounded">ADD RAX, RBX</code>, which adds the value in RBX to the value in RAX and stores the result back in RAX. This is called a <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span>-to-<span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span></span> operation and is the fastest type of instruction. Instructions that access memory (like LOAD and STORE) are slower because memory is further from the CPU core.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              The <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('register-file')">register file</span></span> is a critical component of CPU performance. Modern CPUs implement <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register-file')">register files</span> with multiple read and write ports, allowing several instructions to read from and write to <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> simultaneously. A typical high-performance CPU might have a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register-file')">register file</span> with 8 read ports and 4 write ports, enabling the dispatch of multiple instructions per cycle without <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> access conflicts.
+            </p>
+
+            <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Advanced</h3>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              One of the key innovations in modern CPU design is <span class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('register-renaming')">register renaming</span></span>. Out-of-order execution can create false dependencies when different instructions use the same architectural <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> but don't actually depend on each other. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register-renaming')">Register renaming</span> maps architectural <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> to a larger pool of physical <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span>, eliminating these false dependencies and allowing more instructions to execute in parallel.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              <span class="text-brand-200">Architectural <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span></span> are the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> defined by the ISA — the ones programmers and compilers see. <span class="text-brand-200">Physical <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span></span> are the actual hardware <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> inside the CPU. A modern CPU might have 16 architectural <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> but 200+ physical <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span>. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> alias table (RAT) maps architectural <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> names to physical <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> numbers, and the reorder buffer tracks which physical <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> holds the latest committed value for each architectural <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span>.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              On some architectures, certain <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> have special roles. For example, in x86, the RCX <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> is used as the loop counter for the LOOP instruction, RSI and RDI are source and destination index <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> for string operations, and RBP is the base pointer for stack frames. In ARM64, X30 is the link <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> that holds the return address for function calls, and X29 is the frame pointer. Understanding these special <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> roles is essential for low-level programming and optimization.
+            </p>
+          </div>
+        </section>
+<section class="ch-sec" id="vocabulary" data-n="03">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Vocabulary Table</h2>
+            <div class="mt-4 overflow-x-auto">
+              <table class="vocab-table w-full text-sm">
+                <thead>
+                  <tr>
+                    <th class="text-theme">Term</th>
+                    <th class="text-theme">Definition</th>
+                  </tr>
+                </thead>
+                <tbody class="text-theme-muted">
+                  <tr id="vocab-register"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">Register</span></td><td>An ultra-fast storage location inside the CPU, typically 32 or 64 bits wide</td></tr>
+                  <tr id="vocab-accumulator"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('accumulator')">Accumulator</span></td><td>A primary <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> used to hold operands and results of arithmetic/logic operations</td></tr>
+                  <tr id="vocab-program-counter-pc"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('program-counter-pc')">Program Counter (PC)</span></td><td>The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> that holds the address of the next instruction to be executed</td></tr>
+                  <tr id="vocab-mar"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('mar')">MAR</span></td><td>Memory Address <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">Register</span> — holds the address of the memory location being accessed</td></tr>
+                  <tr id="vocab-mdr"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('mdr')">MDR</span></td><td>Memory Data <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">Register</span> — holds the data being transferred to or from memory</td></tr>
+                  <tr id="vocab-stack-pointer-sp"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('stack-pointer-sp')">Stack Pointer (SP)</span></td><td>A <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> that points to the top of the call stack in memory</td></tr>
+                  <tr id="vocab-flag-register"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('flag-register')">Flag Register</span></td><td>A <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> that stores status flags (zero, carry, overflow) set by ALU operations</td></tr>
+                  <tr id="vocab-register-file"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('register-file')">Register File</span></td><td>The array of all general-purpose <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> in the CPU, with multiple read/write ports</td></tr>
+                  <tr id="vocab-register-renaming"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('register-renaming')">Register Renaming</span></td><td>A technique that maps architectural <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> to a larger pool of physical <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span></td></tr>
+                  <tr id="vocab-instruction-register-ir"><td><span class="vocab cursor-pointer" onclick="scrollToVocabulary('instruction-register-ir')">Instruction Register (IR)</span></td><td>A <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> that holds the currently executing instruction for decoding</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="fun-facts" data-n="04">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Fun Facts</h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted">The Intel 4004 (1971) had only 16 <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span>, each just 4 bits wide — a total of 64 bits of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> storage, less than a single modern x86 <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span>.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted">A modern CPU's physical <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register-file')">register file</span> can contain 300-500 <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span>, far more than the 16-31 architectural <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> the programmer sees.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">Registers</span> are built from SRAM (static RAM) cells — the same technology used for CPU cache, but located even closer to the execution units.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted">The x86 architecture's 8 original <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> (AX, BX, CX, DX, SI, DI, BP, SP) date back to the Intel 8086 from 1978 and are still accessible in modern CPUs.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted">Reading from a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> typically takes about 0.3 nanoseconds, while reading from L1 cache takes about 1 nanosecond and from main memory 100+ nanoseconds.</p>
+              </div>
+              <div class="glass-panel p-5 rounded-xl bg-brand-500/[0.02] border border-brand-500/10">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <p class="text-sm text-theme-muted">The RISC-V architecture uses 32 general-purpose <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> (x0-x31), with x0 hardwired to always read as zero — a clever design trick that simplifies many common operations.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram" data-n="05">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">See how data flows through the CPU's register file during instruction execution.</p>
+            <a href="diagrams/diagram-05-registers/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>Registers</strong>. It shows the registers inside a CPU showing data being loaded, stored, and transferred.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>click to load data into a register; watch it transfer between registers; see how the accumulator works</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>registers are the fastest memory in a computer, located inside the CPU, used for temporary storage of actively processed data</span>
+            </li>
+            </ul>
+            </div>
+          </div>
+        </section>
+<section class="ch-sec" id="knowledge-check" data-n="06">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
+
+            <div class="mt-6 space-y-6">
+
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">1. Which <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">register</span> holds the address of the next instruction to execute?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('accumulator')">Accumulator</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Program Counter</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Memory Data <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">Register</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Stack Pointer</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> Program Counter</p>
+              </div>
+
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">2. What is <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register-renaming')">register renaming</span> used for?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> To reduce the number of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> needed</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> To eliminate false data dependencies in out-of-order execution</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> To rename <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> for easier debugging</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> To support 32-bit and 64-bit modes</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> To eliminate false data dependencies in out-of-order execution</p>
+              </div>
+
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">3. How many general-purpose <span class="vocab cursor-pointer" onclick="scrollToVocabulary('register')">registers</span> does x86-64 have?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> 8</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> 16</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> 31</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> 64</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> 16</p>
+              </div>
+
+            </div>
+
+            <div class="mt-6 text-center">
+              <button type="button" id="reveal-answers-btn" class="btn-primary magnetic-btn text-sm py-3 px-6">Show Answers</button>
+            </div>
+
+            <script>
+              (function() {
+                var btn = document.getElementById('reveal-answers-btn');
+                if (btn) {
+                  btn.addEventListener('click', function() {
+                    var answers = document.querySelectorAll('.kb-answer');
+                    var hidden = false;
+                    answers.forEach(function(a) {
+                      if (!a.classList.contains('revealed')) hidden = true;
+                    });
+                    answers.forEach(function(a) {
+                      a.classList.toggle('revealed', hidden);
+                    });
+                    btn.textContent = hidden ? 'Hide Answers' : 'Show Answers';
+                  });
+                }
+              })();
+            </script>
+          </div>
+        </section>
+<nav class="pager" aria-label="Chapter navigation">
+    <a class="pg pg-prev" href="chapter-4-the-alu.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><i>Previous</i><b>The ALU</b></span></a>
+    <a class="pg pg-next" href="chapter-6-cpu-cache.html" data-complete="m4c5"><span><i>Next</i><b>CPU Cache</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  </article>
+</div>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="foot-top">
+      <a class="foot-word" href="../../../../index.html"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span>Consica Labs</a>
+      <a class="btn btn-foot" href="mailto:info@consicalabs.com"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>info@consicalabs.com</a>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Products</h4><a href="../../../../products/academy.html">Consica Academy</a><a href="../../../../products/ai-systems.html">AI Systems</a><a href="../../../../products/lms.html">LMS Platforms</a><a href="../../../../products/school-systems.html">School Systems</a><a href="../../../../products/saas-tools.html">SaaS Tools</a><a href="../../../../products/enterprise.html">Enterprise Software</a></div>
+      <div><h4>Academy</h4><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><a href="../../../../products/courses/builder-pack.html">Builder Pack</a><a href="../../../../tools/index.html">Tools</a><a href="../../../../services.html">Services</a></div>
+      <div><h4>Company</h4><a href="../../../../about.html">About</a><a href="../../../../team.html">Team</a><a href="../../../../lab.html">Innovation Lab</a><a href="../../../../careers.html">Careers</a><a href="../../../../contact.html">Contact</a></div>
+      <div><h4>Legal</h4><a href="../../../../terms-and-conditions.html">Terms and Conditions</a><a href="../../../../privacy.html">Privacy</a></div>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 Consica Labs</span><span>Shivasatakshi, Nepal</span></div>
+  </div>
+</footer>
+<script src="../../../../shared/lab/js/lab.js" defer></script>
+<script src="../../../../shared/lab/js/course.js" defer></script>
+</body>
+</html>
